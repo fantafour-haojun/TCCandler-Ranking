@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 100 Most Beautiful Faces of 2026 — vs 2025 | TC Candler</title>
+<style>
+:root{
+  --bg:#F8FAFC; --card:#FFFFFF; --ink:#243447; --muted:#64748B; --line:#E2E8F0;
+  --accent:#4C6EF5; --accent-soft:#EFF6FF;
+  --up:#0077BB; --down:#CC3311; --new:#009988;
+  --up-bg:#EFF6FF; --down-bg:#FDF0EF; --new-bg:#F0FDF4;
+  --dark:#0F172A; --dark-ink:#F1F5F9; --dark-mut:#94A3B8;
+  --amber-bg:#FFF7ED; --amber-line:#FDE68A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.625}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,#0F172A 0%,#1E293B 100%);color:var(--dark-ink);padding:56px 0 44px}
+.hero .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA3F8;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.2;letter-spacing:-.01em;max-width:820px}
+.hero h1 em{color:#8FA3F8;font-style:normal}
+.hero .sub{margin-top:14px;color:var(--dark-mut);max-width:760px;font-size:15px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;font-size:12.5px;color:#CBD5E1}
+.banner{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:14px 18px;margin-top:26px;font-size:13.5px;color:#7C4A03}
+.banner b{color:#92400E}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px auto 0;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.stat .label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .value{font-size:23px;font-weight:800;margin-top:4px;line-height:1.25}
+.stat .value small{font-size:14px;font-weight:600;color:var(--muted)}
+.stat .hint{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat .value.up{color:var(--up)} .stat .value.down{color:var(--down)} .stat .value.acc{color:var(--accent)}
+
+/* ---------- sections ---------- */
+section{padding:52px 0 6px}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sec-title{font-size:clamp(20px,2.6vw,27px);font-weight:800;letter-spacing:-.01em}
+.sec-desc{color:var(--muted);margin-top:6px;max-width:820px;font-size:14.5px}
+
+/* ---------- podium ---------- */
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px;margin-top:24px}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.p-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.10)}
+.p-card.first{grid-column:span 2;border:2px solid var(--accent);background:linear-gradient(180deg,#FBFCFF, #FFFFFF)}
+.p-card .rank{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
+.p-card.first .rank{font-size:44px}
+.p-card .crown{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px}
+.p-card .name{font-size:16.5px;font-weight:700;margin-top:8px;line-height:1.3}
+.p-card .nat{display:inline-block;font-size:11.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:7px;color:var(--muted)}
+.p-card .occ{font-size:13px;color:var(--muted);margin-top:7px}
+.p-card .occ b{color:var(--ink);font-weight:600}
+.p-card .facts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+.chip{font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px}
+.chip.age{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.chip.r25{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-weight:600}
+.chip.mv-up{background:var(--up-bg);color:var(--up)} .chip.mv-down{background:var(--down-bg);color:var(--down)} .chip.mv-new{background:var(--new-bg);color:var(--new)}
+.p-card .note{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+
+/* ---------- controls + table ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 14px}
+.search{flex:1 1 240px;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;background:var(--card);color:var(--ink);outline:none;transition:border .15s}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;border-radius:999px;padding:7px 15px;cursor:pointer;transition:all .15s}
+.chipbtn:hover{border-color:#94A3B8;color:var(--ink)}
+.chipbtn.active{background:var(--dark);border-color:var(--dark);color:#fff}
+select{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;outline:none}
+.count{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:660px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+thead th{position:sticky;top:0;background:#F1F5F9;z-index:2;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1.5px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{color:var(--ink)}
+thead th .arr{color:var(--accent);font-size:10px}
+tbody td{padding:11px 14px;border-bottom:1px solid #F1F5F9;font-size:14px;vertical-align:top}
+tbody tr:hover{background:#F8FAFC}
+tbody tr.hl{background:var(--accent-soft)}
+td.r26{font-weight:800;color:var(--accent);font-size:15px}
+td .nm{font-weight:700}
+td .nt{font-size:12px;color:var(--muted);display:block;margin-top:1px}
+td.r25c{color:var(--muted)}
+.mv{font-size:13px;font-weight:700;white-space:nowrap}
+.mv.up{color:var(--up)} .mv.down{color:var(--down)} .mv.new{color:var(--new)}
+.tagpill{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tagpill.kp{background:#EDE9FE;color:#6D28D9}
+.note-cell{font-size:12px;color:var(--muted)}
+
+/* ---------- slope chart ---------- */
+.slope-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:24px;box-shadow:0 6px 18px rgba(15,23,42,.05);position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:6px;padding-left:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+#slopeTip{position:absolute;display:none;pointer-events:none;background:var(--dark);color:#fff;font-size:12.5px;line-height:1.5;border-radius:8px;padding:8px 12px;box-shadow:0 8px 20px rgba(15,23,42,.25);z-index:5;max-width:240px}
+#slopeTip b{font-size:13px}
+svg text{font-family:inherit}
+
+/* ---------- bars ---------- */
+.bars-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:24px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.bar-row{display:grid;grid-template-columns:170px 1fr 62px;gap:10px;align-items:center;padding:3px 0}
+.bar-row .bl{font-size:12.5px;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{position:relative;height:16px}
+.bar-track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#CBD5E1}
+.bar-fill{position:absolute;top:1px;height:14px;border-radius:3px;min-width:2px}
+.bar-fill.up{left:50%;background:var(--up)}
+.bar-fill.down{right:50%;background:var(--down)}
+.bar-row .bv{font-size:12.5px;font-weight:700}
+.bv.up{color:var(--up)} .bv.down{color:var(--down)}
+.newpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.newpills span{font-size:12.5px;font-weight:600;background:var(--new-bg);color:var(--new);border:1px solid #CCF3EA;border-radius:999px;padding:4px 12px}
+
+/* ---------- insights ---------- */
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:14px;margin-top:24px}
+.ins{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ins h3{font-size:15.5px;font-weight:800;margin-bottom:8px}
+.ins h3 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px}
+.ins p{font-size:13.5px;color:#3D4C5E}
+.ins p b{color:var(--ink)}
+.absent{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.absent span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.absent span b{color:var(--ink)}
+
+/* ---------- sources ---------- */
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px;margin-top:20px}
+.sources li{font-size:13px;color:var(--muted);margin-bottom:6px;list-style:none;padding-left:16px;position:relative}
+.sources li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#CBD5E1}
+.sources a{color:#3B5BDB;text-decoration:none;font-weight:600}
+.sources a:hover{text-decoration:underline}
+.method{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px;font-size:13.5px;color:#3D4C5E}
+.method h4{font-size:14.5px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+.method li{margin-left:18px;margin-bottom:5px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:720px){
+  .p-card.first{grid-column:span 1}
+  .bar-row{grid-template-columns:110px 1fr 52px}
+  .bar-row .bl{font-size:11.5px}
+  section{padding:40px 0 4px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">TC Candler &amp; The Independent Critics · 37th Annual Edition</div>
+    <h1>The 100 Most Beautiful Faces of 2026 — <em>ranked against 2025</em></h1>
+    <p class="sub">Monica Bellucci's daughter <b style="color:#F1F5F9">Deva Cassel</b> takes the crown from BLACKPINK's Rosé, aespa's Karina climbs to No.&nbsp;2, and a Chinese fashion influencer crashes the top&nbsp;5 on her list debut. Explore all 100 winners below — name, nationality, occupation (with group) and age — and how each moved versus the 2025 list.</p>
+    <div class="meta">
+      <span>📅 Announced Dec 28, 2026</span>
+      <span>👑 2026 Winner: Deva Cassel</span>
+      <span>✅ All 100 ranks verified</span>
+      <span>📈 60 returnees · 40 new entries</span>
+    </div>
+    <div class="banner">
+      <b>Complete list:</b> TC Candler publishes the ranking only as a video. This dashboard was assembled from ~25 international press reports (Dec 28–30, 2026) covering every Asian and European national contingent, with the remaining 31 ranks — mostly Western, Latin American, Indian and Middle Eastern faces — transcribed directly from the official TC Candler video. All 100 places are now accounted for.
+    </div>
+  </div>
+  <div class="wrap"><div class="stats" id="stats"></div></div>
+</header>
+
+<div class="wrap">
+
+<section id="top10">
+  <div class="sec-label">Podium</div>
+  <h2 class="sec-title">The 2026 Top 10 — and how they got there</h2>
+  <p class="sec-desc">Click any card to pull the person up in the table below. Each card also shows her 2025 position and how far she climbed or slid.</p>
+  <div class="podium" id="podium"></div>
+</section>
+
+<section id="table">
+  <div class="sec-label">Full comparison</div>
+  <h2 class="sec-title">Every verified winner: 2026 vs 2025</h2>
+  <p class="sec-desc">Search, filter and sort the complete 100-place list. "NEW" means the face was not on the 2025 list; Δ is the rank change (2025 − 2026).</p>
+  <div class="controls">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="q" type="text" placeholder="Search name, country, group, occupation…">
+    </div>
+    <div class="chips" id="chips"></div>
+    <select id="region">
+      <option value="all">All regions</option>
+      <option value="kr">South Korea</option>
+      <option value="jp">Japan</option>
+      <option value="cn">Greater China</option>
+      <option value="sea">Southeast Asia</option>
+      <option value="intl">Rest of world</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="table-wrap">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="r26">2026 Rank <span class="arr"></span></th>
+        <th data-k="name">Name <span class="arr"></span></th>
+        <th data-k="nat">Nationality <span class="arr"></span></th>
+        <th data-k="occ">Occupation <span class="arr"></span></th>
+        <th data-k="age">Age <span class="arr"></span></th>
+        <th data-k="r25">2025 Rank <span class="arr"></span></th>
+        <th data-k="mv">Δ Movement <span class="arr"></span></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="slope">
+  <div class="sec-label">Visualisation</div>
+  <h2 class="sec-title">Rank flow: 2025 → 2026</h2>
+  <p class="sec-desc">Each line is one returning face, from her 2025 rank (left) to her 2026 rank (right). Hover to identify. Teal dots on the right axis mark this year's new entries.</p>
+  <div class="slope-card">
+    <div id="slopeBox"></div>
+    <div class="legend">
+      <span><i style="background:var(--up)"></i>Moved up</span>
+      <span><i style="background:var(--down)"></i>Moved down</span>
+      <span><i style="background:var(--new);height:8px;width:8px;border-radius:50%"></i>New entry (2026 only)</span>
+    </div>
+    <div id="slopeTip"></div>
+  </div>
+</section>
+
+<section id="movers">
+  <div class="sec-label">Visualisation</div>
+  <h2 class="sec-title">Biggest movers among the returnees</h2>
+  <p class="sec-desc">Portugal's Margarida Corceiro rockets up 68 places; Margaret Qualley slides 62. The 40 newcomers — who have no 2025 baseline — are listed beneath the chart.</p>
+  <div class="bars-card">
+    <div id="bars"></div>
+    <div class="newpills" id="newpills"></div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="sec-label">Storylines</div>
+  <h2 class="sec-title">Eight stories behind the 2026 list</h2>
+  <div class="insights" id="insights"></div>
+  <div class="ins" style="margin-top:14px">
+    <h3><span class="dot" style="background:var(--down)"></span>The 40 faces of 2025 that fell off the 2026 list</h3>
+    <p>With the full list now verified, the complete turnover can be counted: <b>40 of the 100 faces from 2025 did not return</b>, including several former winners and Hollywood A-listers:</p>
+    <div class="absent">
+      <span><b>Sitala</b> (2025: #9)</span>
+      <span><b>Zendaya</b> (#23)</span>
+      <span><b>Savannah Clarke</b> (#25)</span>
+      <span><b>Yeji</b> · ITZY (#41)</span>
+      <span><b>Freen</b> (#42)</span>
+      <span><b>Andrea Botez</b> (#43)</span>
+      <span><b>Zainab Hassan</b> (#45)</span>
+      <span><b>Eiza Gonzalez</b> (#47)</span>
+      <span><b>Hyacinth Callado</b> (#49)</span>
+      <span><b>Kimya Hosseini</b> (#50)</span>
+      <span><b>Owada Nana</b> (#54)</span>
+      <span><b>Harunas Sandhu</b> (#55)</span>
+      <span><b>Janine Gutierrez</b> (#57)</span>
+      <span><b>Hayat Murad</b> (#58)</span>
+      <span><b>Nadia Ferreira</b> (#60)</span>
+      <span><b>Cemre Arda</b> (#62)</span>
+      <span><b>Rainky Wai</b> (#63)</span>
+      <span><b>Nico Parker</b> (#65)</span>
+      <span><b>Priyanka Chopra</b> (#67)</span>
+      <span><b>Busan Ismail</b> (#70)</span>
+      <span><b>Shuhua</b> · (G)I-DLE (#71)</span>
+      <span><b>Mini</b> (#72)</span>
+      <span><b>Sıla Türkoğlu</b> (#73)</span>
+      <span><b>Honoka Ikeda</b> (#75)</span>
+      <span><b>"Zigechez"</b> (#77, name as printed in 2025 coverage)</span>
+      <span><b>Gal Gadot</b> (#78)</span>
+      <span><b>Mina</b> · TWICE (#79)</span>
+      <span><b>Pooja Hegde</b> (#81)</span>
+      <span><b>Margot Robbie</b> (#83)</span>
+      <span><b>Akira Akbar</b> (#85)</span>
+      <span><b>Alba Batista</b> (#86)</span>
+      <span><b>Jasmine Helen Dudley-Scales</b> (#88)</span>
+      <span><b>Berta Castañé</b> (#89)</span>
+      <span><b>Bai Lu</b> (#90)</span>
+      <span><b>Sabrina Carpenter</b> (#91)</span>
+      <span><b>Afra Saraçoğlu</b> (#93)</span>
+      <span><b>Fuji</b> (#94)</span>
+      <span><b>Amandla Stenberg</b> (#96)</span>
+      <span><b>Eleen Suliman</b> (#98)</span>
+      <span><b>Iyer</b> (#99)</span>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="sec-label">Sources</div>
+  <h2 class="sec-title">Where this data comes from</h2>
+  <ul class="sources">
+    <li><a href="https://www.youtube.com/watch?v=0gn4sXcVYP8" target="_blank" rel="noopener">TC Candler — The 100 Most Beautiful Faces of 2026 (official video; 31 unreported ranks transcribed from it)</a></li>
+    <li><a href="https://www.facebook.com/independentcritics/posts/out-now-the-100-most-beautiful-faces-of-2026/1620820110075344" target="_blank" rel="noopener">TC Candler / Independent Critics — official announcement post</a></li>
+    <li><a href="https://www.eviemagazine.com/post/the-10-most-beautiful-women-in-the-world-in-2026-according-to-tc-candler" target="_blank" rel="noopener">Evie Magazine — The 10 Most Beautiful Women in the World 2026</a></li>
+    <li><a href="https://www.koreaherald.com/article/10983328" target="_blank" rel="noopener">The Korea Herald — Karina, BTS' V lead K-pop stars on top 100 faces</a></li>
+    <li><a href="https://global.topstarnews.net/en/articleView.html?idxno=16312015" target="_blank" rel="noopener">TopStarNews — aespa's Karina ranks No. 2 on TC Candler's 2026 list</a></li>
+    <li><a href="https://www.koreaboo.com/news/female-idols-made-tc-candlers-100-beautiful-faces-2026" target="_blank" rel="noopener">Koreaboo — All 30 female idols on the 2026 list</a></li>
+    <li><a href="https://asianinquirer.com/news/entertainment/worlds-most-beautiful-faces-2026-japanese-thai-celebrities" target="_blank" rel="noopener">Asian Inquirer — Japanese &amp; Thai celebrities on the 2026 list</a></li>
+    <li><a href="https://vibes.8world.com/e-news/blackpink-rose-falls-from-top-place-to-8th-on-most-beautiful-face-2026-3382926" target="_blank" rel="noopener">vibes by 8world — Rosé falls to 8th; Chinese &amp; HK entries</a></li>
+    <li><a href="https://znews.vn/nhung-guong-mat-dep-nhat-the-gioi-2026-post1706553.html" target="_blank" rel="noopener">Znews — Những gương mặt đẹp nhất thế giới 2026 (Top 10 &amp; Vietnamese entries)</a></li>
+    <li><a href="https://hoahoctro.tienphong.vn/100-guong-mat-dep-nhat-the-gioi-2026-rose-tut-7-hang-top-1-la-dai-my-nhan-tuong-lai-post1907084.tpo" target="_blank" rel="noopener">Hoa Học Trò / Tiền Phong — movements &amp; Chinese stars</a></li>
+    <li><a href="https://mgronline.com/entertainment/detail/9690000121927" target="_blank" rel="noopener">Mgr Online — Deva Cassel夺冠 &amp; Thai representatives</a></li>
+    <li><a href="https://news.yahoo.co.jp/articles/933de0fc0577f080b8b1c2555ec1c3387958d82e" target="_blank" rel="noopener">Cinema Today (via Yahoo! News) — the six Japanese picks</a></li>
+    <li><a href="https://www.epochtimes.com/gb/26/12/28/n14915282.htm" target="_blank" rel="noopener">Epoch Times — Karina No. 2, Tzuyu's 12-year streak, Lee Ju-eun</a></li>
+    <li><a href="https://www.medyatilkisi.com.tr/2026nin-en-guzel-100-yuzu-aciklandi-turkiyeden-6-oyuncu-listede" target="_blank" rel="noopener">Medya Tilkisi — the six Turkish actresses and their exact ranks</a></li>
+    <li><a href="https://glamournepal.com/simpal-kharel-100-most-beautiful-faces-2026" target="_blank" rel="noopener">Glamour Nepal — Simpal Kharel #94, with Alia Bhatt (#92) and Dakota Johnson (#93)</a></li>
+    <li><a href="https://www.facebook.com/100083331252789/posts/1175708801883484" target="_blank" rel="noopener">Kyaw Zay Ya — Thae Su Nyein confirmed in the 2026 top 30</a></li>
+    <li><a href="https://gigazine.net/gsc_news/en/20251230-most-beautiful-faces-2025" target="_blank" rel="noopener">GIGAZINE — 'Top 100 Most Beautiful Faces in the World (2025 Edition)' full reference list</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/H%C3%B2a_Minzy" target="_blank" rel="noopener">Wikipedia / Kprofiles / Baike — age references (Hoa Minzy, Gabi, Kim Chaeyeon, Bao Shang'en, Deng Enxi)</a></li>
+  </ul>
+  <div class="method">
+    <h4>Methodology &amp; caveats</h4>
+    <ul>
+      <li><b>What "winners" means here:</b> everyone who won a place on the 2026 list (announced 28 Dec 2026) — all 100 of them. Ranks were compiled from ~25 press reports across 15+ countries; the 31 ranks no accessible press source had covered (mostly Western, Latin American, Indian and Middle Eastern faces) were transcribed directly from TC Candler's official video.</li>
+      <li><b>2025 baseline:</b> the full 100-place 2025 list (published 28 Dec 2025), cross-checked against GIGAZINE's complete edition and 2026 articles that state year-over-year moves. With both years complete, the 40 absences and every Δ are exact counts, not samples.</li>
+      <li><b>Ages</b> are as of the announcement date (28 Dec 2026), from TC Candler listings and public profiles; "—" means no reliably sourced age. Occupation/group labels follow the 2026 press (e.g. "ex-UNIS", "ex-NewJeans", "ex-MOMOLAND").</li>
+      <li><b>Subjectivity:</b> TC Candler itself stresses the list is a subjective selection — "not a popularity contest" — blending aesthetics, grace, originality and public nominations made via Patreon; part of the list is fan-voted, the rest is internally chosen.</li>
+      <li>The companion men's list ("100 Most Handsome Faces of 2026") was topped posthumously by Chinese actor Yu Menglong (Alan Yu) and is outside this dashboard's scope.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Compiled 30 December 2026 · The 100 Most Beautiful Faces is a trademark of TC Candler / The Independent Critics (since 1990).<br>
+    This is an independent data compilation for information — beauty rankings are subjective and no ranking implies an objective measure of appearance.
+  </div>
+</footer>
+
+<script>
+/* ===================== DATA ===================== */
+/* r26: 2026 rank · r25: 2025 rank (null = not listed) · age as of 28 Dec 2026 (null = unverified) */
+var DATA = [
+ {r26:1,  r25:6,   name:"Deva Cassel", nat:"Italian–French", occ:"Model & actress", age:22, kpop:0, region:"intl", note:"Daughter of Monica Bellucci & Vincent Cassel — takes the crown on only her 2nd appearance."},
+ {r26:2,  r25:8,   name:"Karina (Yu Ji-min)", nat:"South Korean", occ:"Singer — aespa (leader)", age:26, kpop:1, region:"kr", note:"Highest-ranked K-pop artist: #24 (2024) → #8 (2025) → #2 (2026)."},
+ {r26:3,  r25:5,   name:"Whitney Peak", nat:"Ugandan–Canadian", occ:"Actress", age:23, kpop:0, region:"intl", note:"Gossip Girl star; also starred in The Hunger Games: Sunrise on the Reaping (2026)."},
+ {r26:4,  r25:null,name:"XZMSerena (Xiao Yao Zi Zai)", nat:"Chinese", occ:"Model & content creator", age:21, kpop:0, region:"cn", note:"List debut at No. 4 — the highest-ranked Chinese face and this year's biggest surprise."},
+ {r26:5,  r25:3,   name:"Pharita (Pharita Boonpasit)", nat:"Thai", occ:"Singer — BABYMONSTER", age:21, kpop:1, region:"sea", note:"Best-ranked Gen-5 idol; 3rd consecutive appearance."},
+ {r26:6,  r25:2,   name:"Sydney Sweeney", nat:"American", occ:"Actress & producer", age:29, kpop:0, region:"intl", note:"5th consecutive appearance; 2-time Emmy nominee."},
+ {r26:7,  r25:34,  name:"Cemre Baysel", nat:"Turkish", occ:"Actress", age:27, kpop:0, region:"intl", note:"Equal-biggest climb in the Top 20 (+27), a year after her 2025 debut."},
+ {r26:8,  r25:1,   name:"Rosé (Roseanne Park)", nat:"New Zealander–South Korean", occ:"Singer — BLACKPINK", age:29, kpop:1, region:"kr", note:"Reigning 2025 winner slips 7 places but keeps a 7th straight top-10 finish."},
+ {r26:9,  r25:4,   name:"Andrea Brillantes", nat:"Filipina", occ:"Actress & model", age:23, kpop:0, region:"sea", note:"2024 winner; top Filipina once again."},
+ {r26:10, r25:28,  name:"Maralgua Hera French (Dashnyam)", nat:"Mongolian", occ:"Model", age:23, kpop:0, region:"intl", note:"First Mongolian ever on the list (2020); first top-10 finish."},
+ {r26:11, r25:13,  name:"Jasmine Tookes", nat:"American", occ:"Model (ex-Victoria's Secret Angel)", age:35, kpop:0, region:"intl", note:"Back in the top 15 after #13 last year."},
+ {r26:12, r25:20,  name:"Tzuyu (Chou Tzu-yu)", nat:"Taiwanese", occ:"Singer — TWICE", age:27, kpop:1, region:"cn", note:"12th consecutive appearance; 2019 winner; only Taiwanese face in 2026."},
+ {r26:13, r25:10,  name:"Dasha Taran", nat:"Russian", occ:"Model & influencer", age:27, kpop:0, region:"intl", note:"List favorite since 2019; slips out of the top 10."},
+ {r26:14, r25:18,  name:"Nana (Im Jin-ah)", nat:"South Korean", occ:"Actress — ex-After School", age:35, kpop:1, region:"kr", note:"Two-time winner (2014, 2015)."},
+ {r26:15, r25:39,  name:"Lisa Roche", nat:"Russian", occ:"Model", age:25, kpop:0, region:"intl", note:"+24 places, the biggest climb among the Russian models."},
+ {r26:16, r25:null,name:"Linh Ka", nat:"Vietnamese", occ:"Singer", age:24, kpop:0, region:"sea", note:"Debut entry — the highest-ranked Vietnamese face ever, ahead of all BLACKPINK members."},
+ {r26:17, r25:44,  name:"Anna (Anna Tanaka)", nat:"Japanese", occ:"Singer — MEOVV", age:21, kpop:1, region:"jp", note:"Top-ranked Japanese face, +27 places in her 3rd year."},
+ {r26:18, r25:12,  name:"Ana de Armas", nat:"Cuban–Spanish", occ:"Actress", age:38, kpop:0, region:"intl", note:"Slips 6 places from 2025's #12."},
+ {r26:19, r25:null,name:"Deng Enxi (Ancy Deng)", nat:"Chinese", occ:"Actress", age:21, kpop:0, region:"cn", note:"First appearance; rising star of Times Fengjun Entertainment."},
+ {r26:20, r25:36,  name:"Tyla", nat:"South African", occ:"Singer", age:24, kpop:0, region:"intl", note:"+16 places on her global breakthrough."},
+ {r26:21, r25:null,name:"Kriti Sanon", nat:"Indian", occ:"Actress", age:36, kpop:0, region:"intl", note:"First appearance; one of two new Indian faces alongside Alia Bhatt."},
+ {r26:22, r25:26,  name:"Jang Won-young", nat:"South Korean", occ:"Singer — IVE", age:22, kpop:1, region:"kr", note:""},
+ {r26:23, r25:17,  name:"Lingling Kwong (Sirilak Kwong)", nat:"Hong Kong–Thai", occ:"Actress", age:31, kpop:0, region:"sea", note:"Thai GL-series star; the only Hong Kong representative in 2026."},
+ {r26:24, r25:53,  name:"Su Burcu Yazgı Coşkun", nat:"Turkish", occ:"Actress", age:21, kpop:0, region:"intl", note:"+29 places — the biggest Turkish climb of the year."},
+ {r26:25, r25:66,  name:"Gehlee Dangca", nat:"Filipina", occ:"Singer — ex-UNIS", age:19, kpop:1, region:"sea", note:"3rd-biggest jump of the year (+41)."},
+ {r26:26, r25:22,  name:"Lisa (Lalisa Manobal)", nat:"Thai", occ:"Singer — BLACKPINK", age:29, kpop:1, region:"sea", note:"11th consecutive appearance."},
+ {r26:27, r25:95,  name:"Margarida Corceiro", nat:"Portuguese", occ:"Actress & model", age:24, kpop:0, region:"intl", note:"Biggest riser of 2026 (+68 places)."},
+ {r26:28, r25:14,  name:"Nancy (Nancy Jewel McDonie)", nat:"Korean–American", occ:"Singer — ex-MOMOLAND", age:25, kpop:1, region:"kr", note:""},
+ {r26:29, r25:null,name:"Jun Vu", nat:"Vietnamese", occ:"Actress", age:null, kpop:0, region:"sea", note:"First appearance."},
+ {r26:30, r25:null,name:"Thae Su Nyein", nat:"Burmese", occ:"Actress & beauty queen (Miss Cosmo Myanmar 2026)", age:19, kpop:0, region:"sea", note:"First appearance; the youngest new face of 2026."},
+ {r26:31, r25:null,name:"Sonya Zoloeva", nat:"Russian", occ:"Glamour model", age:24, kpop:0, region:"intl", note:"First appearance."},
+ {r26:32, r25:11,  name:"Jisoo (Kim Ji-soo)", nat:"South Korean", occ:"Singer & actress — BLACKPINK", age:31, kpop:1, region:"kr", note:"8th consecutive appearance."},
+ {r26:33, r25:27,  name:"Özge Yağız", nat:"Turkish", occ:"Actress", age:29, kpop:0, region:"intl", note:"3rd consecutive appearance."},
+ {r26:34, r25:null,name:"Cara", nat:"Vietnamese", occ:"Singer", age:31, kpop:0, region:"sea", note:"First appearance."},
+ {r26:35, r25:null,name:"Judy Makansi", nat:"Syrian", occ:"Beauty & fashion influencer", age:null, kpop:0, region:"intl", note:"First appearance; Dubai-based creator with 757K Instagram followers."},
+ {r26:36, r25:7,   name:"Becky Armstrong", nat:"Thai–British", occ:"Actress & singer", age:24, kpop:0, region:"sea", note:"List veteran since 2023 (#54 → #13 → #7 → #36)."},
+ {r26:37, r25:null,name:"Chase Infiniti", nat:"American", occ:"Actress", age:26, kpop:0, region:"intl", note:"First appearance; breakout of One Battle After Another (2025) and The Testaments (2026)."},
+ {r26:38, r25:46,  name:"Jennie (Kim Jennie)", nat:"South Korean", occ:"Singer — BLACKPINK", age:30, kpop:1, region:"kr", note:"All four BLACKPINK members made the Top 40."},
+ {r26:39, r25:null,name:"Inde Navarrette", nat:"American", occ:"Actress", age:25, kpop:0, region:"intl", note:"First appearance; Superman & Lois actress."},
+ {r26:40, r25:37,  name:"Alexa Ilacad", nat:"Filipina", occ:"Actress & singer", age:26, kpop:0, region:"sea", note:""},
+ {r26:41, r25:null,name:"Özge Törer", nat:"Turkish", occ:"Actress", age:null, kpop:0, region:"intl", note:"New entry; star of the historical drama Kuruluş: Osman."},
+ {r26:42, r25:92,  name:"Tian Xiwei", nat:"Chinese", occ:"Actress", age:29, kpop:0, region:"cn", note:"2nd-biggest riser (+50 places)."},
+ {r26:43, r25:38,  name:"Danielle (Danielle Marsh)", nat:"Korean–Australian", occ:"Singer — ex-NewJeans", age:21, kpop:1, region:"kr", note:""},
+ {r26:44, r25:84,  name:"Rachel Zegler", nat:"American", occ:"Actress & singer", age:25, kpop:0, region:"intl", note:"+40 places back into the top 50."},
+ {r26:45, r25:24,  name:"Jeon Somi (Ennik Somi Douma)", nat:"Korean–Canadian", occ:"Solo singer", age:25, kpop:1, region:"kr", note:""},
+ {r26:46, r25:15,  name:"Hande Erçel", nat:"Turkish", occ:"Actress & model", age:33, kpop:0, region:"intl", note:"Steep fall from 2025's No. 15 (−31), but still Türkiye's best-known face on the list."},
+ {r26:47, r25:33,  name:"Minnie (Nicha Yontararak)", nat:"Thai", occ:"Singer — i-dle ((G)I-DLE)", age:29, kpop:1, region:"sea", note:""},
+ {r26:48, r25:80,  name:"Leni Klum", nat:"German–American", occ:"Model", age:22, kpop:0, region:"intl", note:"+32 places; Heidi Klum's daughter."},
+ {r26:49, r25:null,name:"Lê Thị Khánh Huyền (Huyền 2K4)", nat:"Vietnamese", occ:"Content creator & model", age:22, kpop:0, region:"sea", note:"First appearance."},
+ {r26:50, r25:29,  name:"Tu Tontawan", nat:"Thai", occ:"Actress", age:26, kpop:0, region:"sea", note:"2nd year on the list."},
+ {r26:51, r25:64,  name:"Chaeryeong (Lee Chae-ryeong)", nat:"South Korean", occ:"Singer — ITZY", age:25, kpop:1, region:"kr", note:"+13 places."},
+ {r26:52, r25:null,name:"PinkPantheress", nat:"British", occ:"Singer", age:25, kpop:0, region:"intl", note:"First appearance."},
+ {r26:53, r25:null,name:"Shahrizada (Serikova)", nat:"Kazakh", occ:"Actress & digital creator", age:null, kpop:0, region:"intl", note:"Returns to the list after missing 2025."},
+ {r26:54, r25:35,  name:"Kazuha (Nakamura Kazuha)", nat:"Japanese", occ:"Singer — LE SSERAFIM", age:22, kpop:1, region:"jp", note:"3rd consecutive appearance."},
+ {r26:55, r25:32,  name:"Sara Orrego", nat:"Colombian", occ:"Model & influencer", age:28, kpop:0, region:"intl", note:"−23 places."},
+ {r26:56, r25:19,  name:"Miku Martineau", nat:"Canadian–Japanese", occ:"Actress", age:22, kpop:0, region:"intl", note:"Slid 37 places after back-to-back top-20 finishes."},
+ {r26:57, r25:76,  name:"Hiba Adil", nat:"Iraqi", occ:"Model", age:28, kpop:0, region:"intl", note:"+19; one of two Iraqi influencers named Adil on this year's list, with Huda (#80)."},
+ {r26:58, r25:null,name:"Asa (Enami Asa)", nat:"Japanese", occ:"Singer — BABYMONSTER", age:20, kpop:1, region:"jp", note:"First appearance."},
+ {r26:59, r25:21,  name:"Yael Shelbia", nat:"Israeli", occ:"Model & actress", age:25, kpop:0, region:"intl", note:"−38 places from 2025's #21."},
+ {r26:60, r25:97,  name:"Lee Ju-eun", nat:"South Korean", occ:"Cheerleader", age:22, kpop:0, region:"kr", note:"Baseball cheerleader sensation, +37 places."},
+ {r26:61, r25:30,  name:"Adria Arjona", nat:"American", occ:"Actress", age:34, kpop:0, region:"intl", note:"−31 places."},
+ {r26:62, r25:82,  name:"Kim Chiu", nat:"Filipina", occ:"Actress & singer", age:36, kpop:0, region:"sea", note:"+20 places."},
+ {r26:63, r25:87,  name:"Hunter Schafer", nat:"American", occ:"Actress & model", age:27, kpop:0, region:"intl", note:"+24 places."},
+ {r26:64, r25:null,name:"Phùng Khánh Linh", nat:"Vietnamese", occ:"Singer", age:29, kpop:0, region:"sea", note:"First appearance."},
+ {r26:65, r25:68,  name:"Ningning (Ning Yizhuo)", nat:"Chinese", occ:"Singer — aespa", age:24, kpop:1, region:"cn", note:""},
+ {r26:66, r25:null,name:"Yoshi Rinrada Thurapan", nat:"Thai", occ:"Actress & model", age:null, kpop:0, region:"sea", note:"Former Miss Tiffany's Universe; first list appearance."},
+ {r26:67, r25:null,name:"Hoa Minzy", nat:"Vietnamese", occ:"Singer", age:31, kpop:0, region:"sea", note:"First appearance; Star Academy champion."},
+ {r26:68, r25:null,name:"Gabi (Gabriela Strassburger Dalcin)", nat:"Brazilian", occ:"Singer — ex-BLACKSWAN", age:24, kpop:1, region:"intl", note:"First appearance."},
+ {r26:69, r25:null,name:"Bao Shang'en (Bao Lujia)", nat:"Chinese", occ:"Actress", age:24, kpop:0, region:"cn", note:"First appearance."},
+ {r26:70, r25:52,  name:"Seulgi (Kang Seul-gi)", nat:"South Korean", occ:"Singer — Red Velvet", age:32, kpop:1, region:"kr", note:""},
+ {r26:71, r25:null,name:"Linda Al Faisal", nat:"Saudi", occ:"TV presenter & media personality", age:null, kpop:0, region:"intl", note:"First appearance; the youngest Saudi presenter at the Joy Awards."},
+ {r26:72, r25:31,  name:"Sana (Minatozaki Sana)", nat:"Japanese", occ:"Singer — TWICE", age:29, kpop:1, region:"jp", note:"Steepest fall among Japanese faces (−41)."},
+ {r26:73, r25:100, name:"Dua Lipa", nat:"British", occ:"Singer", age:31, kpop:0, region:"intl", note:"+27 places — escapes last place after finishing #100 in 2025."},
+ {r26:74, r25:null,name:"Kim Chaeyeon", nat:"South Korean", occ:"Singer — tripleS", age:22, kpop:1, region:"kr", note:"First appearance."},
+ {r26:75, r25:null,name:"Dita (Dita Karang)", nat:"Indonesian", occ:"Singer — ex-SECRET NUMBER", age:30, kpop:1, region:"sea", note:"First appearance; Indonesia's co-representative with Carmen."},
+ {r26:76, r25:40,  name:"Liza Soberano", nat:"Filipina–American", occ:"Actress", age:28, kpop:0, region:"sea", note:"12th consecutive appearance; 2017 winner."},
+ {r26:77, r25:null,name:"Chi Pu", nat:"Vietnamese", occ:"Actress & singer", age:33, kpop:0, region:"sea", note:"First appearance."},
+ {r26:78, r25:16,  name:"Margaret Qualley", nat:"American", occ:"Actress & model", age:32, kpop:0, region:"intl", note:"Biggest faller of 2026 (−62 places)."},
+ {r26:79, r25:null,name:"Kanna Seto", nat:"Japanese", occ:"Actress", age:null, kpop:0, region:"jp", note:"First appearance; the non-idol Japanese pick that trended locally."},
+ {r26:80, r25:null,name:"Huda Adil", nat:"Iraqi", occ:"Beauty & lifestyle influencer", age:null, kpop:0, region:"intl", note:"First appearance; 6.5M-follower Iraqi beauty creator."},
+ {r26:81, r25:69,  name:"Kai Montinola", nat:"Filipina", occ:"Actress", age:20, kpop:0, region:"sea", note:""},
+ {r26:82, r25:null,name:"Ella Langley", nat:"American", occ:"Country singer", age:27, kpop:0, region:"intl", note:"First appearance; 2024 CMA Award winner for 'You Look Like You Love Me'."},
+ {r26:83, r25:59,  name:"Yuqi (Song Yuqi)", nat:"Chinese", occ:"Singer — i-dle ((G)I-DLE)", age:27, kpop:1, region:"cn", note:""},
+ {r26:84, r25:null,name:"Lucia Ferrato", nat:"Venezuelan–Italian", occ:"Content creator", age:21, kpop:0, region:"intl", note:"First appearance; UK-based creator with 1.4M TikTok followers."},
+ {r26:85, r25:51,  name:"Manon (Manon Bannerman)", nat:"Swiss–Ghanaian", occ:"Singer — KATSEYE", age:24, kpop:1, region:"intl", note:""},
+ {r26:86, r25:null,name:"Juria (Ueda Juria)", nat:"Japanese", occ:"Singer — XG", age:22, kpop:1, region:"jp", note:"First appearance."},
+ {r26:87, r25:74,  name:"Candela Gallo", nat:"Argentine", occ:"TikToker & influencer", age:23, kpop:0, region:"intl", note:"−13 places."},
+ {r26:88, r25:null,name:"Maris Racal", nat:"Filipina", occ:"Actress & singer", age:29, kpop:0, region:"sea", note:"First appearance."},
+ {r26:89, r25:null,name:"Taylor Hill", nat:"American", occ:"Model", age:30, kpop:0, region:"intl", note:"List veteran returns after missing 2025; ex-Victoria's Secret Angel."},
+ {r26:90, r25:null,name:"Huda El-Mufti", nat:"Egyptian", occ:"Actress", age:32, kpop:0, region:"intl", note:"First appearance."},
+ {r26:91, r25:null,name:"Ashtine Olviga", nat:"Filipina", occ:"Actress & TV host", age:27, kpop:0, region:"sea", note:"First appearance."},
+ {r26:92, r25:null,name:"Alia Bhatt", nat:"Indian–British", occ:"Actress", age:33, kpop:0, region:"intl", note:"New entry; Bollywood's biggest name finally debuts on the list."},
+ {r26:93, r25:null,name:"Dakota Johnson", nat:"American", occ:"Actress", age:37, kpop:0, region:"intl", note:"New entry."},
+ {r26:94, r25:null,name:"Simpal Kharel", nat:"Nepali", occ:"Singer & content creator", age:null, kpop:0, region:"intl", note:"New entry; Nepal's representative, an 8-million-subscriber YouTube singer from Bhaktapur."},
+ {r26:95, r25:61,  name:"Chuu (Kim Ji-woo)", nat:"South Korean", occ:"Solo singer — ex-LOONA", age:27, kpop:1, region:"kr", note:""},
+ {r26:96, r25:null,name:"Bianca Bustamante", nat:"Filipina", occ:"Racing driver", age:23, kpop:0, region:"sea", note:"First appearance; F1 Academy / McLaren driver."},
+ {r26:97, r25:56,  name:"Ella (Ella Gross)", nat:"American–Korean", occ:"Singer — MEOVV", age:18, kpop:1, region:"intl", note:"Youngest verified entry at 18."},
+ {r26:98, r25:null,name:"İlsu Demirci", nat:"Turkish", occ:"Actress", age:null, kpop:0, region:"intl", note:"New entry; first-time nominee turned list member."},
+ {r26:99, r25:48,  name:"Carmen", nat:"Indonesian", occ:"Singer — Hearts2Hearts", age:20, kpop:1, region:"sea", note:"2nd-biggest faller (−51); SM's Hearts2Hearts debut member."},
+ {r26:100, r25:null,name:"McKenna Grace", nat:"American", occ:"Actress & singer", age:20, kpop:0, region:"intl", note:"First appearance; closes the 2026 list at #100."}
+];
+
+/* derived */
+DATA.forEach(function(d){
+  d.mv = (d.r25 === null) ? null : (d.r25 - d.r26);
+  d.isnew = (d.r25 === null);
+  d.top10 = d.r26 <= 10;
+});
+
+/* ===================== STATS ===================== */
+(function(){
+  var ret = DATA.filter(function(d){return !d.isnew;});
+  var riser = ret.slice().sort(function(a,b){return b.mv - a.mv;})[0];
+  var faller = ret.slice().sort(function(a,b){return a.mv - b.mv;})[0];
+  var news = DATA.filter(function(d){return d.isnew;}).length;
+  var ups = ret.filter(function(d){return d.mv > 0;}).length;
+  var downs = ret.length - ups;
+  var el = document.getElementById('stats');
+  el.innerHTML =
+    '<div class="stat"><div class="label">New No. 1</div><div class="value acc">Deva Cassel</div><div class="hint">Italian–French model, 22 · up from #6</div></div>' +
+    '<div class="stat"><div class="label">Biggest riser</div><div class="value up">+' + riser.mv + ' <small>' + riser.name.split(' (')[0] + '</small></div><div class="hint">#' + riser.r25 + ' (2025) → #' + riser.r26 + ' (2026)</div></div>' +
+    '<div class="stat"><div class="label">Biggest faller</div><div class="value down">' + faller.mv + ' <small>' + faller.name + '</small></div><div class="hint">#' + faller.r25 + ' (2025) → #' + faller.r26 + ' (2026)</div></div>' +
+    '<div class="stat"><div class="label">Returning faces</div><div class="value">' + ret.length + ' <small>of 100</small></div><div class="hint">' + ups + ' moved up · ' + downs + ' moved down</div></div>' +
+    '<div class="stat"><div class="label">New entries</div><div class="value" style="color:var(--new)">' + news + '</div><div class="hint">Debuting in 2026, incl. #4 XZMSerena</div></div>';
+})();
+
+/* ===================== PODIUM ===================== */
+(function(){
+  var top10 = DATA.filter(function(d){return d.top10;}).sort(function(a,b){return a.r26 - b.r26;});
+  var html = '';
+  top10.forEach(function(d){
+    var mvHtml = d.isnew ? '<span class="chip mv-new">NEW</span>'
+      : (d.mv > 0 ? '<span class="chip mv-up">▲ +' + d.mv + '</span>'
+      : '<span class="chip mv-down">▼ ' + d.mv + '</span>');
+    html += '<div class="p-card' + (d.r26 === 1 ? ' first' : '') + '" data-name="' + d.name.replace(/"/g,'') + '">' +
+      (d.r26 === 1 ? '<div class="crown">2026 WINNER</div>' : '') +
+      '<div class="rank num">' + d.r26 + '</div>' +
+      '<div class="name">' + d.name + '</div>' +
+      '<span class="nat">' + d.nat + '</span>' +
+      '<div class="occ">' + d.occ + '</div>' +
+      '<div class="facts">' +
+        '<span class="chip age num">Age ' + (d.age === null ? '—' : d.age) + '</span>' +
+        (d.isnew ? '' : '<span class="chip r25 num">2025: #' + d.r25 + '</span>') +
+        mvHtml +
+      '</div>' +
+      (d.note ? '<div class="note">' + d.note + '</div>' : '') +
+    '</div>';
+  });
+  document.getElementById('podium').innerHTML = html;
+  document.querySelectorAll('.p-card').forEach(function(c){
+    c.addEventListener('click', function(){
+      var q = document.getElementById('q');
+      q.value = c.getAttribute('data-name').split(' (')[0];
+      q.dispatchEvent(new Event('input'));
+      document.getElementById('table').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+
+/* ===================== TABLE ===================== */
+var state = {sort:'r26', dir:1, chip:'all', region:'all', q:''};
+var CHIPS = [
+  {id:'all',   label:'All'},
+  {id:'top10', label:'Top 10'},
+  {id:'kpop',  label:'K-pop idols'},
+  {id:'new',   label:'New entries'},
+  {id:'up',    label:'Moved up'},
+  {id:'down',  label:'Moved down'}
+];
+(function(){
+  var html = '';
+  CHIPS.forEach(function(c){
+    html += '<button class="chipbtn' + (c.id === 'all' ? ' active' : '') + '" data-id="' + c.id + '">' + c.label + '</button>';
+  });
+  document.getElementById('chips').innerHTML = html;
+  document.querySelectorAll('.chipbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chipbtn').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      state.chip = b.getAttribute('data-id');
+      renderTable();
+    });
+  });
+  document.getElementById('q').addEventListener('input', function(){ state.q = this.value.trim().toLowerCase(); renderTable(); });
+  document.getElementById('region').addEventListener('change', function(){ state.region = this.value; renderTable(); });
+  document.querySelectorAll('#tbl th').forEach(function(th){
+    th.addEventListener('click', function(){
+      var k = th.getAttribute('data-k');
+      if (state.sort === k) { state.dir *= -1; } else { state.sort = k; state.dir = 1; }
+      document.querySelectorAll('#tbl th .arr').forEach(function(a){a.textContent='';});
+      th.querySelector('.arr').textContent = state.dir === 1 ? '▲' : '▼';
+      renderTable();
+    });
+  });
+})();
+
+function filtered(){
+  return DATA.filter(function(d){
+    if (state.chip === 'top10' && !d.top10) return false;
+    if (state.chip === 'kpop' && !d.kpop) return false;
+    if (state.chip === 'new' && !d.isnew) return false;
+    if (state.chip === 'up' && (d.isnew || d.mv <= 0)) return false;
+    if (state.chip === 'down' && (d.isnew || d.mv >= 0)) return false;
+    if (state.region !== 'all' && d.region !== state.region) return false;
+    if (state.q){
+      var hay = (d.name + ' ' + d.nat + ' ' + d.occ + ' ' + (d.note||'')).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  });
+}
+function renderTable(){
+  var rows = filtered();
+  var k = state.sort, dir = state.dir;
+  rows.sort(function(a,b){
+    var av = a[k], bv = b[k];
+    if (av === null) return 1; if (bv === null) return -1;
+    if (typeof av === 'string') { return av.localeCompare(bv) * dir; }
+    return (av - bv) * dir;
+  });
+  var html = '';
+  rows.forEach(function(d){
+    var hl = (state.q && d.name.toLowerCase().indexOf(state.q) === 0) ? ' class="hl"' : '';
+    var mv = d.isnew ? '<span class="mv new">NEW</span>'
+      : (d.mv > 0 ? '<span class="mv up">▲ +' + d.mv + '</span>'
+      : '<span class="mv down">▼ ' + d.mv + '</span>');
+    html += '<tr' + hl + '>' +
+      '<td class="r26 num">' + d.r26 + '</td>' +
+      '<td><span class="nm">' + d.name + '</span>' + (d.kpop ? '<span class="tagpill kp">K-POP</span>' : '') + (d.note ? '<span class="nt note-cell">' + d.note + '</span>' : '') + '</td>' +
+      '<td>' + d.nat + '</td>' +
+      '<td>' + d.occ + '</td>' +
+      '<td class="num">' + (d.age === null ? '—' : d.age) + '</td>' +
+      '<td class="r25c num">' + (d.r25 === null ? '—' : d.r25) + '</td>' +
+      '<td>' + mv + '</td>' +
+    '</tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  document.getElementById('count').textContent = 'Showing ' + rows.length + ' of ' + DATA.length + ' entries in the complete 100-place list';
+}
+renderTable();
+
+/* ===================== SLOPE CHART (SVG) ===================== */
+(function(){
+  var W = 940, H = 1080, top = 46, bottom = 46, XL = 150, XR = 790;
+  function y(r){ return top + (r - 1) * (H - top - bottom) / 99; }
+  var grid = [1,10,20,30,40,50,60,70,80,90,100];
+  var s = '<svg id="slopeSvg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Slope chart of 2025 to 2026 ranks">';
+  s += '<text x="' + XL + '" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">2025 RANK</text>';
+  s += '<text x="' + XR + '" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">2026 RANK</text>';
+  grid.forEach(function(r){
+    s += '<line x1="' + (XL-14) + '" y1="' + y(r) + '" x2="' + (XR+14) + '" y2="' + y(r) + '" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2,4"/>';
+    s += '<text x="' + (XL-20) + '" y="' + (y(r)+4) + '" text-anchor="end" font-size="11.5" fill="#94A3B8" class="num">' + r + '</text>';
+    s += '<text x="' + (XR+20) + '" y="' + (y(r)+4) + '" font-size="11.5" fill="#94A3B8" class="num">' + r + '</text>';
+  });
+  s += '<line x1="' + XL + '" y1="' + y(1) + '" x2="' + XL + '" y2="' + y(100) + '" stroke="#CBD5E1" stroke-width="1.5"/>';
+  s += '<line x1="' + XR + '" y1="' + y(1) + '" x2="' + XR + '" y2="' + y(100) + '" stroke="#CBD5E1" stroke-width="1.5"/>';
+  var tip = document.getElementById('slopeTip');
+  var ret = DATA.filter(function(d){return !d.isnew;});
+  var newcomers = DATA.filter(function(d){return d.isnew;});
+  ret.forEach(function(d){
+    var col = d.mv > 0 ? '#0077BB' : '#CC3311';
+    var path = 'M' + XL + ' ' + y(d.r25) + ' L' + XR + ' ' + y(d.r26);
+    s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="' + (d.r26 <= 10 || d.r25 <= 10 ? 2.2 : 1.4) + '" opacity="0.55" data-i="' + d.r26 + '" class="sl-line"/>';
+  });
+  newcomers.forEach(function(d){
+    s += '<circle cx="' + XR + '" cy="' + y(d.r26) + '" r="5" fill="#009988" opacity="0.85" class="sl-new" data-i="' + d.r26 + '"/>';
+  });
+  s += '</svg>';
+  document.getElementById('slopeBox').innerHTML = s;
+
+  var byRank = {};
+  DATA.forEach(function(d){ byRank[d.r26] = d; });
+  var svg = document.getElementById('slopeSvg');
+  var box = document.getElementById('slopeBox');
+  // invisible hit-areas
+  ret.forEach(function(d){
+    var path = 'M' + XL + ' ' + y(d.r25) + ' L' + XR + ' ' + y(d.r26);
+    var hit = document.createElementNS('http://www.w3.org/2000/svg','path');
+    hit.setAttribute('d', path);
+    hit.setAttribute('fill','none');
+    hit.setAttribute('stroke','transparent');
+    hit.setAttribute('stroke-width','11');
+    hit.style.cursor = 'pointer';
+    hit.addEventListener('mousemove', function(e){
+      var real = svg.querySelector('.sl-line[data-i="' + d.r26 + '"]');
+      if (real){ real.setAttribute('opacity','1'); real.setAttribute('stroke-width','3'); }
+      showTip(e, d);
+    });
+    hit.addEventListener('mouseleave', function(){
+      var real = svg.querySelector('.sl-line[data-i="' + d.r26 + '"]');
+      if (real){ real.setAttribute('opacity','0.55'); real.setAttribute('stroke-width', d.r26 <= 10 || d.r25 <= 10 ? '2.2' : '1.4'); }
+      tip.style.display = 'none';
+    });
+    svg.appendChild(hit);
+  });
+  newcomers.forEach(function(d){
+    var hit = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    hit.setAttribute('cx', XR); hit.setAttribute('cy', y(d.r26)); hit.setAttribute('r','9');
+    hit.setAttribute('fill','transparent'); hit.style.cursor='pointer';
+    hit.addEventListener('mousemove', function(e){ showTip(e, d); });
+    hit.addEventListener('mouseleave', function(){ tip.style.display='none'; });
+    svg.appendChild(hit);
+  });
+  function showTip(e, d){
+    var rec = box.getBoundingClientRect();
+    tip.innerHTML = '<b>' + d.name + '</b><br>' + d.nat + ' · ' + d.occ + '<br>' +
+      (d.isnew ? 'NEW in 2026 at #' + d.r26
+               : '2025: #' + d.r25 + ' → 2026: #' + d.r26 + ' (' + (d.mv > 0 ? '+' + d.mv : d.mv) + ')');
+    tip.style.display = 'block';
+    var x = e.clientX - rec.left + 14, yy = e.clientY - rec.top - 10;
+    if (x + 230 > rec.width) x = e.clientX - rec.left - 240;
+    tip.style.left = x + 'px'; tip.style.top = yy + 'px';
+  }
+})();
+
+/* ===================== DIVERGING BARS ===================== */
+(function(){
+  var ret = DATA.filter(function(d){return !d.isnew;}).sort(function(a,b){return b.mv - a.mv;});
+  var maxAbs = Math.max.apply(null, ret.map(function(d){return Math.abs(d.mv);}));
+  var html = '';
+  ret.forEach(function(d){
+    var pct = Math.abs(d.mv) / maxAbs * 50;
+    html += '<div class="bar-row">' +
+      '<div class="bl" title="' + d.name.replace(/"/g,'') + '">' + d.name.split(' (')[0] + '</div>' +
+      '<div class="bar-track"><div class="bar-fill ' + (d.mv > 0 ? 'up' : 'down') + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="bv num ' + (d.mv > 0 ? 'up' : 'down') + '">' + (d.mv > 0 ? '+' + d.mv : d.mv) + '</div>' +
+    '</div>';
+  });
+  document.getElementById('bars').innerHTML = html;
+  var news = DATA.filter(function(d){return d.isnew;}).sort(function(a,b){return a.r26 - b.r26;});
+  var pills = '<span style="background:none;border:none;color:var(--muted);font-weight:700;padding-left:0">NEW ENTRIES:</span>';
+  news.forEach(function(d){
+    pills += '<span>#' + d.r26 + ' ' + d.name.split(' (')[0] + '</span>';
+  });
+  document.getElementById('newpills').innerHTML = pills;
+})();
+
+/* ===================== INSIGHTS ===================== */
+(function(){
+  var INS = [
+    {t:"A new queen of the list", d:"<b>Deva Cassel</b>, the 22-year-old daughter of Monica Bellucci and Vincent Cassel, wins on only her second appearance (she was #6 in 2025), taking the crown from BLACKPINK's Rosé. The Italian–French model is a face of Dolce & Gabbana, Dior and Cartier."},
+    {t:"Karina's relentless climb", d:"aespa's leader has gone <b>#24 → #8 → #2</b> in three years, making her the highest-ranked K-pop artist and runner-up of 2026 — the closest a K-pop idol has come to the crown since the list's Asian wave."},
+    {t:"Rosé's one-year reign", d:"The 2025 champion slips 1 → 8 — the first reigning winner to drop out of the top spot since 2023 — yet <b>all four BLACKPINK members</b> still land inside the Top 40 (Lisa #26, Jisoo #32, Jennie #38)."},
+    {t:"The influencer from Shanghai", d:"Fashion creator <b>XZMSerena</b> debuts at #4 — the highest Chinese placement — while actress <b>Tian Xiwei</b> posts the year's second-biggest jump (#92 → #42, +50) and three more Chinese faces are new (Deng Enxi #19, Bao Shang'en #69)."},
+    {t:"Vietnam's breakout year", d:"A record <b>7 Vietnamese faces</b> make the list — 6 of them debuts — led by singer <b>Linh Ka at #16</b>, ahead of every BLACKPINK member. Hoa Minzy (#67) and Chi Pu (#77) also arrive after breakout 2026s."},
+    {t:"30 K-pop idols, one list", d:"K-pop supplies <b>30 of the 100 entries</b>: BABYMONSTER's Pharita (#5) is the only Gen-5 idol in the Top 10, teammate Asa (#58), tripleS' Kim Chaeyeon (#74) and XG's Juria (#86) are new, while Sana (−41), Ella (−41) and Carmen (−51) take the steepest tumbles."},
+    {t:"Türkiye's six, the Arab world's wave", d:"Six Turkish actresses make the cut — led by <b>Cemre Baysel at #7</b> (up 27) — including new faces Özge Törer (#41) and İlsu Demirci (#98); Su Burcu Yazgı Coşkun leaps 29 places to #24 while Hande Erçel drops 31 to #46. The wider region surges too: Saudi presenter <b>Linda Al Faisal (#71)</b>, Syrian beauty influencer <b>Judy Makansi (#35)</b>, Egyptian actress <b>Huda El-Mufti (#90)</b> and both Iraqi influencers named Adil — Hiba (#57) and Huda (#80)."},
+    {t:"The 40% turnover", d:"Only <b>60 of 2025's 100 faces survived</b> into 2026. The list shed Gal Gadot, Margot Robbie, Zendaya, Sabrina Carpenter and Priyanka Chopra entirely, while Portugal's <b>Margarida Corceiro posted the year's biggest jump</b> (#95 → #27, +68) and Margaret Qualley its steepest fall (#16 → #78, −62). Dua Lipa climbed off the bottom spot (#100 → #73), where 20-year-old <b>McKenna Grace</b> now closes the list."}
+  ];
+  var html = '';
+  INS.forEach(function(i){
+    html += '<div class="ins"><h3><span class="dot"></span>' + i.t + '</h3><p>' + i.d + '</p></div>';
+  });
+  document.getElementById('insights').innerHTML = html;
+})();
+</script>
+</body>
+</html>
