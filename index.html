@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TC Candler Ranking — Interactive Dashboards</title>
+<meta name="description" content="Interactive dashboards for TC Candler's annual '100 Most' celebrity rankings — every entry with nationality, occupation, age and year-over-year rank movement.">
+<style>
+:root{
+  --bg:#F8FAFC; --card:#FFFFFF; --ink:#243447; --muted:#64748B; --line:#E2E8F0;
+  --accent:#4C6EF5; --accent2:#3AAFA9;
+  --dark:#0F172A; --dark-ink:#F1F5F9; --dark-mut:#94A3B8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.625}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,#0F172A 0%,#1E293B 100%);color:var(--dark-ink);padding:80px 0 68px;text-align:center}
+.hero .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA3F8;margin-bottom:16px}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.hero h1 em{color:#8FA3F8;font-style:normal}
+.hero .sub{margin:18px auto 0;color:var(--dark-mut);max-width:660px;font-size:15.5px}
+.hero .sub b{color:#E2E8F0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 15px;font-size:13px;color:#CBD5E1}
+.chips b{color:#F1F5F9}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+.btn{display:inline-block;border-radius:12px;padding:15px 28px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(76,110,245,.35)}
+.btn-teal{background:var(--accent2);color:#fff;box-shadow:0 8px 24px rgba(58,175,169,.35)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#E2E8F0;border:1.5px solid rgba(255,255,255,.22)}
+.hero .asof{margin-top:26px;font-size:12.5px;color:var(--dark-mut)}
+
+/* ---------- features ---------- */
+.features{padding:56px 0 8px}
+.features h2{font-size:clamp(19px,2.4vw,24px);font-weight:800;letter-spacing:-.01em;text-align:center}
+.features .sub{color:var(--muted);text-align:center;max-width:620px;margin:8px auto 0;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.f-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .15s,box-shadow .15s}
+.f-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.08)}
+.f-card .icon{font-size:24px;line-height:1}
+.f-card h3{font-size:15.5px;font-weight:800;margin-top:10px}
+.f-card p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.f-card p b{color:var(--ink)}
+
+/* ---------- note ---------- */
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:36px 0 0;font-size:13.5px;color:#3D4C5E}
+.note h4{font-size:14.5px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+.note li{margin-left:18px;margin-bottom:5px}
+.note a{color:#3B5BDB;font-weight:600;text-decoration:none}
+.note a:hover{text-decoration:underline}
+
+footer{padding:36px 0 48px;color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:560px){ .hero{padding:56px 0 48px} .cta{flex-direction:column;align-items:center} .btn{width:100%;max-width:340px;text-align:center} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">TC Candler &amp; The Independent Critics · Since 1990</div>
+    <h1>TC Candler Ranking — <em>Interactive Dashboards</em></h1>
+    <p class="sub">The world-famous annual <b>"100 Most" celebrity rankings</b>, published by TC Candler only as videos — turned into searchable, interactive dashboards that benchmark each edition against the previous year: every entry's <b>name, nationality, occupation (with group), age</b> and rank movement.</p>
+    <div class="chips">
+      <span>📊 <b>Two</b> interactive dashboards</span>
+      <span>🔍 All <b>100 ranks</b> in each list</span>
+      <span>📈 Year-over-year rank movement</span>
+      <span>🔄 Returnees, debuts &amp; drop-offs tracked</span>
+      <span>⚡ Self-contained HTML, no dependencies</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="tc-candler-2026-vs-2025.html">✨ 100 Most Beautiful Faces Interactive Dashboard</a>
+      <a class="btn btn-teal" href="tc-candler-100-most-handsome-faces.html">💫 100 Most Handsome Faces Interactive Dashboard</a>
+      <a class="btn btn-ghost" href="https://github.com/fantafour-haojun/TCCandler-Ranking">⭐ View source on GitHub</a>
+    </div>
+    <div class="asof">Updated after each annual announcement · Compiled from international press reports and the official videos</div>
+  </div>
+</header>
+
+<main class="wrap features">
+  <h2>What's inside each dashboard</h2>
+  <p class="sub">Each ranking gets the same treatment — a single self-contained HTML file, no build step, works offline in any browser.</p>
+  <div class="grid">
+    <div class="f-card">
+      <div class="icon">🏆</div>
+      <h3>Top-10 podium</h3>
+      <p>Every top-10 finisher as a card — with her or his <b>previous-year position</b>, age and the story behind the move. Click a card to jump to the row.</p>
+    </div>
+    <div class="f-card">
+      <div class="icon">🔍</div>
+      <h3>Searchable table of all 100</h3>
+      <p>Filter by region, group, debut or movement; sort any column. <b>Name, nationality, occupation/group, age</b> for every entry on the list.</p>
+    </div>
+    <div class="f-card">
+      <div class="icon">📈</div>
+      <h3>Rank-flow visualisations</h3>
+      <p>A hoverable <b>year-over-year slope chart</b> for the returnees, biggest-mover bars, and markers for the fresh debuts.</p>
+    </div>
+    <div class="f-card">
+      <div class="icon">📋</div>
+      <h3>The full turnover</h3>
+      <p>Exactly who returned, who debuted, and <b>who fell off the list entirely</b> between one edition and the next.</p>
+    </div>
+    <div class="f-card">
+      <div class="icon">📚</div>
+      <h3>Sources &amp; methodology</h3>
+      <p>Every press source linked, plus how ranks were verified against <b>the official TC Candler videos</b> when no coverage existed.</p>
+    </div>
+    <div class="f-card">
+      <div class="icon">⚠️</div>
+      <h3>Honest caveats</h3>
+      <p>TC Candler itself calls the lists a <b>subjective selection</b> — not a popularity contest or an objective measure of appearance.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <h4>About this project</h4>
+    <ul>
+      <li>TC Candler &amp; The Independent Critics publish two annual rankings of 100 celebrity faces each — one for women, one for men — released only as videos. This project turns them into data.</li>
+      <li>Each edition is benchmarked against the <b>previous year's full list</b>, so every riser, faller, debut and absence is an exact count rather than a sample.</li>
+      <li>Ranks are compiled from international press reports across 15+ countries, with any unreported ranks transcribed directly from the <a href="https://www.youtube.com/@tccandler" target="_blank" rel="noopener">official TC Candler channel</a>.</li>
+      <li>Source code and data are open on <a href="https://github.com/fantafour-haojun/TCCandler-Ranking" target="_blank" rel="noopener">GitHub</a>.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    An independent, non-commercial data compilation for information purposes · The annual "100 Most" rankings are trademarks of TC Candler / The Independent Critics.<br>
+    These are subjective selections — no ranking implies an objective measure of appearance.
+  </div>
+</footer>
+
+</body>
+</html>
