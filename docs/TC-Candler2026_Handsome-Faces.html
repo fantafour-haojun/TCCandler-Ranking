@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 100 Most Handsome Faces of 2026 — vs 2025 | TC Candler</title>
+<style>
+:root{
+  --bg:#F8FAFC; --card:#FFFFFF; --ink:#243447; --muted:#64748B; --line:#E2E8F0;
+  --accent:#4C6EF5; --accent-soft:#EFF6FF;
+  --up:#0077BB; --down:#CC3311; --new:#009988;
+  --up-bg:#EFF6FF; --down-bg:#FDF0EF; --new-bg:#F0FDF4;
+  --dark:#0F172A; --dark-ink:#F1F5F9; --dark-mut:#94A3B8;
+  --amber-bg:#FFF7ED; --amber-line:#FDE68A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.625}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,#0F172A 0%,#1E293B 100%);color:var(--dark-ink);padding:56px 0 44px}
+.hero .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA3F8;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.2;letter-spacing:-.01em;max-width:860px}
+.hero h1 em{color:#8FA3F8;font-style:normal}
+.hero .sub{margin-top:14px;color:var(--dark-mut);max-width:780px;font-size:15px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;font-size:12.5px;color:#CBD5E1}
+.banner{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:14px 18px;margin-top:26px;font-size:13.5px;color:#7C4A03}
+.banner b{color:#92400E}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px auto 0;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.stat .label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .value{font-size:23px;font-weight:800;margin-top:4px;line-height:1.25;color:var(--ink)}
+.stat .value small{font-size:14px;font-weight:600;color:var(--muted)}
+.stat .hint{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat .value.up{color:var(--up)} .stat .value.down{color:var(--down)} .stat .value.acc{color:var(--accent)}
+
+/* ---------- sections ---------- */
+section{padding:52px 0 6px}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sec-title{font-size:clamp(20px,2.6vw,27px);font-weight:800;letter-spacing:-.01em}
+.sec-desc{color:var(--muted);margin-top:6px;max-width:820px;font-size:14.5px}
+
+/* ---------- podium ---------- */
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px;margin-top:24px}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.p-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.10)}
+.p-card.first{grid-column:span 2;border:2px solid var(--accent);background:linear-gradient(180deg,#FBFCFF, #FFFFFF)}
+.p-card .rank{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
+.p-card.first .rank{font-size:44px}
+.p-card .crown{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px}
+.p-card .name{font-size:16.5px;font-weight:700;margin-top:8px;line-height:1.3}
+.p-card .nat{display:inline-block;font-size:11.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:7px;color:var(--muted)}
+.p-card .occ{font-size:13px;color:var(--muted);margin-top:7px}
+.p-card .facts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+.chip{font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px}
+.chip.age{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.chip.r25{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-weight:600}
+.chip.mv-up{background:var(--up-bg);color:var(--up)} .chip.mv-down{background:var(--down-bg);color:var(--down)} .chip.mv-new{background:var(--new-bg);color:var(--new)}
+.p-card .note{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+
+/* ---------- controls + table ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 14px}
+.search{flex:1 1 240px;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;background:var(--card);color:var(--ink);outline:none;transition:border .15s}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;border-radius:999px;padding:7px 15px;cursor:pointer;transition:all .15s}
+.chipbtn:hover{border-color:#94A3B8;color:var(--ink)}
+.chipbtn.active{background:var(--dark);border-color:var(--dark);color:#fff}
+select{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;outline:none}
+.count{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:660px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+thead th{position:sticky;top:0;background:#F1F5F9;z-index:2;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1.5px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{color:var(--ink)}
+thead th .arr{color:var(--accent);font-size:10px}
+tbody td{padding:11px 14px;border-bottom:1px solid #F1F5F9;font-size:14px;vertical-align:top}
+tbody tr:hover{background:#F8FAFC}
+tbody tr.hl{background:var(--accent-soft)}
+td.r26{font-weight:800;color:var(--accent);font-size:15px}
+td .nm{font-weight:700}
+td .nt{font-size:12px;color:var(--muted);display:block;margin-top:1px}
+td.r25c{color:var(--muted)}
+.mv{font-size:13px;font-weight:700;white-space:nowrap}
+.mv.up{color:var(--up)} .mv.down{color:var(--down)} .mv.new{color:var(--new)}
+.tagpill{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tagpill.kp{background:#EDE9FE;color:#6D28D9}
+.note-cell{font-size:12px;color:var(--muted)}
+
+/* ---------- slope chart ---------- */
+.slope-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:24px;box-shadow:0 6px 18px rgba(15,23,42,.05);position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:6px;padding-left:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+#slopeTip{position:absolute;display:none;pointer-events:none;background:var(--dark);color:#fff;font-size:12.5px;line-height:1.5;border-radius:8px;padding:8px 12px;box-shadow:0 8px 20px rgba(15,23,42,.25);z-index:5;max-width:240px}
+#slopeTip b{font-size:13px}
+svg text{font-family:inherit}
+
+/* ---------- bars ---------- */
+.bars-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:24px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.bar-row{display:grid;grid-template-columns:170px 1fr 62px;gap:10px;align-items:center;padding:3px 0}
+.bar-row .bl{font-size:12.5px;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{position:relative;height:16px}
+.bar-track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#CBD5E1}
+.bar-fill{position:absolute;top:1px;height:14px;border-radius:3px;min-width:2px}
+.bar-fill.up{left:50%;background:var(--up)}
+.bar-fill.down{right:50%;background:var(--down)}
+.bar-row .bv{font-size:12.5px;font-weight:700}
+.bv.up{color:var(--up)} .bv.down{color:var(--down)}
+.newpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.newpills span{font-size:12.5px;font-weight:600;background:var(--new-bg);color:var(--new);border:1px solid #CCF3EA;border-radius:999px;padding:4px 12px}
+
+/* ---------- insights ---------- */
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:14px;margin-top:24px}
+.ins{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ins h3{font-size:15.5px;font-weight:800;margin-bottom:8px}
+.ins h3 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px}
+.ins p{font-size:13.5px;color:#3D4C5E}
+.ins p b{color:var(--ink)}
+.absent{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.absent span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.absent span b{color:var(--ink)}
+
+/* ---------- sources ---------- */
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px;margin-top:20px}
+.sources li{font-size:13px;color:var(--muted);margin-bottom:6px;list-style:none;padding-left:16px;position:relative}
+.sources li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#CBD5E1}
+.sources a{color:#3B5BDB;text-decoration:none;font-weight:600}
+.sources a:hover{text-decoration:underline}
+.method{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px;font-size:13.5px;color:#3D4C5E}
+.method h4{font-size:14.5px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+.method li{margin-left:18px;margin-bottom:5px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:720px){
+  .p-card.first{grid-column:span 1}
+  .bar-row{grid-template-columns:110px 1fr 52px}
+  .bar-row .bl{font-size:11.5px}
+  section{padding:40px 0 4px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">TC Candler &amp; The Independent Critics · Annual Edition</div>
+    <h1>The 100 Most Handsome Faces of 2026 — <em>ranked against 2025</em></h1>
+    <p class="sub">The late Chinese actor <b style="color:#F1F5F9">Yu Menglong (“Alan Yu”)</b> becomes the list’s first posthumous No. 1, Singapore’s <b style="color:#F1F5F9">Ayden Sng</b> climbs to an all-time-best No. 2, and Real Madrid’s <b style="color:#F1F5F9">Jude Bellingham</b> debuts at No. 3. Explore all 100 winners below — name, nationality, occupation (with group) and age — and how each moved versus the 2025 list.</p>
+    <div class="meta">
+      <span>📅 Announced Dec 27–28, 2026</span>
+      <span>👑 2026 Winner: Yu Menglong (posthumous)</span>
+      <span>✅ All 100 ranks verified</span>
+      <span>📈 51 returnees · 49 new entries</span>
+    </div>
+    <div class="banner">
+      <b>Complete list:</b> TC Candler publishes the ranking only as a countdown video. This dashboard was assembled from two complete press transcriptions of that video — NOWnews (Taiwan) and Medcom.id (Indonesia) — cross-checked against 20+ international reports covering every national contingent. All 100 places are accounted for, and every cross-checkable rank matched exactly.
+    </div>
+  </div>
+  <div class="wrap"><div class="stats" id="stats"></div></div>
+</header>
+
+<div class="wrap">
+
+<section id="top10">
+  <div class="sec-label">Podium</div>
+  <h2 class="sec-title">The 2026 Top 10 — and how they got there</h2>
+  <p class="sec-desc">Click any card to pull the person up in the table below. Each card also shows his 2025 position and how far he climbed or slid.</p>
+  <div class="podium" id="podium"></div>
+</section>
+
+<section id="table">
+  <div class="sec-label">Full comparison</div>
+  <h2 class="sec-title">Every verified winner: 2026 vs 2025</h2>
+  <p class="sec-desc">Search, filter and sort the complete 100-place list. “NEW” means the face was not on the 2025 list; Δ is the rank change (2025 − 2026). Hover an age for the birth date.</p>
+  <div class="controls">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="q" type="text" placeholder="Search name, country, group, occupation…">
+    </div>
+    <div class="chips" id="chips"></div>
+    <select id="region">
+      <option value="all">All regions</option>
+      <option value="kr">South Korea</option>
+      <option value="jp">Japan</option>
+      <option value="cn">Greater China</option>
+      <option value="sea">Southeast Asia</option>
+      <option value="intl">Rest of world</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="table-wrap">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="r26">2026 Rank <span class="arr"></span></th>
+        <th data-k="name">Name <span class="arr"></span></th>
+        <th data-k="nat">Nationality <span class="arr"></span></th>
+        <th data-k="occ">Occupation <span class="arr"></span></th>
+        <th data-k="age">Age <span class="arr"></span></th>
+        <th data-k="r25">2025 Rank <span class="arr"></span></th>
+        <th data-k="mv">Δ Movement <span class="arr"></span></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="slope">
+  <div class="sec-label">Visualisation</div>
+  <h2 class="sec-title">Rank flow: 2025 → 2026</h2>
+  <p class="sec-desc">Each line is one returning face, from his 2025 rank (left) to his 2026 rank (right). Hover to identify. Teal dots on the right axis mark this year’s new entries.</p>
+  <div class="slope-card">
+    <div id="slopeBox"></div>
+    <div class="legend">
+      <span><i style="background:var(--up)"></i>Moved up</span>
+      <span><i style="background:var(--down)"></i>Moved down</span>
+      <span><i style="background:var(--new);height:8px;width:8px;border-radius:50%"></i>New entry (2026 only)</span>
+    </div>
+    <div id="slopeTip"></div>
+  </div>
+</section>
+
+<section id="movers">
+  <div class="sec-label">Visualisation</div>
+  <h2 class="sec-title">Biggest movers among the returnees</h2>
+  <p class="sec-desc">CORTIS’s Keonho rockets up 58 places; Zayn Malik slides 46. The 49 newcomers — who have no 2025 baseline — are listed beneath the chart.</p>
+  <div class="bars-card">
+    <div id="bars"></div>
+    <div class="newpills" id="newpills"></div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="sec-label">Storylines</div>
+  <h2 class="sec-title">Eight stories behind the 2026 list</h2>
+  <div class="insights" id="insights"></div>
+  <div class="ins" style="margin-top:14px">
+    <h3><span class="dot" style="background:var(--down)"></span>The 49 faces of 2025 that fell off the 2026 list</h3>
+    <p>With both years’ lists complete, the turnover is exact: <b>49 of the 100 faces from 2025 did not return</b> in 2026 — including a former winner, Hollywood A-listers and a raft of K-pop idols:</p>
+    <div class="absent" id="absent"></div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="sec-label">Sources</div>
+  <h2 class="sec-title">Where this data comes from</h2>
+  <ul class="sources">
+    <li><a href="https://www.youtube.com/watch?v=hISxx4R1ZW8" target="_blank" rel="noopener">TC Candler — The 100 Most Handsome Faces of 2026 (official countdown video)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=UT9LKVTQ8cY" target="_blank" rel="noopener">TC Candler — The 100 Most Handsome Faces of 2025 (official countdown video)</a></li>
+    <li><a href="https://www.nownews.com/news/6904127" target="_blank" rel="noopener">NOWnews (Taiwan) — complete 2026 table with nationalities &amp; professions (primary 2026 source)</a></li>
+    <li><a href="https://www.medcom.id/hiburan/showbiz-news/Wb7dqoak-100-pria-tertampan-di-dunia-2026-versi-tc-candler-dari-yu-menglong-hingga-v-bts" target="_blank" rel="noopener">Medcom.id — complete 2026 list (second full transcription)</a></li>
+    <li><a href="https://www.medcom.id/hiburan/montase/Gbm07J3N-daftar-100-pria-tertampan-di-dunia-2025-ada-wakil-dari-indonesia" target="_blank" rel="noopener">Medcom.id — complete 2025 list (primary 2025 baseline)</a></li>
+    <li><a href="https://www.koreaboo.com/news/all-the-male-idols-who-made-tc-candlers-100-most-handsome-faces-of-2026/" target="_blank" rel="noopener">Koreaboo — all 11 K-pop idols on the 2026 list</a></li>
+    <li><a href="https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html" target="_blank" rel="noopener">VTC News — all 8 Vietnamese entries with ranks</a></li>
+    <li><a href="https://tuoitre.vn/hung-huynh-hieuthuhai-quang-hung-masterd-vao-top-100-guong-mat-dep-trai-nhat-the-gioi-100261223130106655.htm" target="_blank" rel="noopener">Tuổi Trẻ — Vietnamese entries &amp; Gemini Hùng Huỳnh at #9</a></li>
+    <li><a href="https://www.medyatilkisi.com.tr/halil-ibrahim-ceyhan-ilk-10da-iste-tc-candler-listesindeki-turk-oyuncular" target="_blank" rel="noopener">Medya Tilkisi — the Turkish actors and their exact ranks</a></li>
+    <li><a href="https://www.singtaousa.com/2026/12/28/entertainment/tc-candler-karina-ak-k-pop-hong-kong/" target="_blank" rel="noopener">Sing Tao (星島) — Hong Kong, Macau &amp; Greater China entries</a></li>
+    <li><a href="https://www.channelnewsasia.com/lifestyle/entertainment/tc-candler-most-beautiful-handsome-faces-2025-5743301" target="_blank" rel="noopener">Channel News Asia — 2025 top ranks &amp; Singapore movements</a></li>
+    <li><a href="https://www.asiaone.com/entertainment/ayden-sng-tc-candler-2026-glenn-yong-most-handsome-faces" target="_blank" rel="noopener">AsiaOne — Ayden Sng #2, Glenn Yong #49, Yu Menglong’s 2025 rank</a></li>
+    <li><a href="https://www.abs-cbn.com/entertainment/showbiz/celebrities/2026/12/28/donny-pangilinan-is-lone-filipino-in-tc-candler-s-100-most-handsome-faces-of-2026-1515" target="_blank" rel="noopener">ABS-CBN — Donny Pangilinan, lone Filipino, debuts at #74</a></li>
+    <li><a href="https://www.infobae.com/peru/2025/12/31/austin-palao-diego-rodriguez-doig-y-oliver-sonne-se-lucen-entre-los-rostros-mas-bellos-del-mundo-segun-tc-candler/" target="_blank" rel="noopener">Infobae — Peruvian entries (Austin Palao, Diego Rodríguez Doig, Oliver Sonne)</a></li>
+    <li><a href="https://www.elle.com/tw/entertainment/gossip/g74808377/tc-candler-handsome-top100-2026/" target="_blank" rel="noopener">ELLE Taiwan — full 2026 top 10 &amp; Asian-star ranks</a></li>
+    <li><a href="https://www.marieclaire.com.tw/beauty/star/97947" target="_blank" rel="noopener">Marie Claire Taiwan — Asian stars’ ranks incl. #21, #90</a></li>
+    <li><a href="https://popbee.com/en/celebrities/tc-candler-2026-100-most-handsome-beautiful-faces-top-10" target="_blank" rel="noopener">Popbee — dual winners: Yu Menglong &amp; Deva Cassel</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Yu_Menglong" target="_blank" rel="noopener">Wikipedia / FamousBirthdays / GMMTV / Transfermarkt — birth dates &amp; biographies</a></li>
+  </ul>
+  <div class="method">
+    <h4>Methodology &amp; caveats</h4>
+    <ul>
+      <li><b>What “winners” means here:</b> everyone who won a place on the 2026 list (announced 27–28 Dec 2026) — all 100 of them. Ranks come from two complete press transcriptions of the official countdown video (NOWnews and Medcom.id), cross-checked against 20+ reports across 15+ countries; every rank that more than one source reported matched exactly.</li>
+      <li><b>2025 baseline:</b> the full 100-place 2025 list (Medcom.id), corroborated by CNA, Sing Tao, Koreaboo, HKET and Thai, Turkish and Peruvian press. With both years complete, the 49 absences and every Δ are exact counts, not samples.</li>
+      <li><b>Ages</b> are as of 31 Dec 2026, from public birth records; hover an age to see the birth date. Yu Menglong’s age (37) is his age at death (11 Sept 2025). A few internet-famous models’ birth dates rest on a single widely-cited source (e.g. Famous Birthdays), Yasser Elnaggar’s age is estimated from press reports, and two birth years are genuinely disputed: Halil İbrahim Ceyhan (1986 shown vs 1982 in some databases) and Regé-Jean Page (Jan 24 vs Apr 27, 1988 — 38 either way).</li>
+      <li><b>Occupation/group labels</b> follow the 2026 press (e.g. “ex-BigBang”, “ex-ENHYPEN”, “MIRROR”, “ex-UNIQ”).</li>
+      <li><b>Subjectivity:</b> TC Candler stresses the list is a subjective selection — blending aesthetics, grace, originality and public nominations made via Patreon; part of the list is fan-voted, the rest is internally chosen.</li>
+      <li>The companion women’s list (“100 Most Beautiful Faces of 2026”) was won by Deva Cassel and is outside this dashboard’s scope.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Compiled January 1, 2027 · The 100 Most Handsome Faces is a trademark of TC Candler / The Independent Critics (since 1990).<br>
+    This is an independent data compilation for information — beauty rankings are subjective and no ranking implies an objective measure of appearance.
+  </div>
+</footer>
+
+<script>
+/* ===================== DATA ===================== */
+var RAW = {"generated": "December 31, 2026", "entries": [{"rank": 1, "name": "Yu Menglong", "nativeName": "于朦胧", "aliases": "Alan Yu", "r2025": 5, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor & singer", "occLine": "Eternal Love · Go Princess Go", "occDetail": "Chinese actor and singer; contestant on Super Boy 2013; known for Eternal Love (Bai Zhen), The Legend of White Snake (Xu Xian), Go Princess Go.", "category": "Actor", "age": 37, "born": "June 15, 1988", "ageNote": "Died Sept 11, 2025, aged 37 — posthumous #1", "note": "The first posthumous #1 in the list's history. He entered the 2025 list at #5 with a memorial tribute, months after his death in Beijing, and topped the 2026 edition.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Yu_Menglong"}, {"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}, {"label": "CNA", "url": "https://www.channelnewsasia.com/lifestyle/entertainment/ayden-sng-glenn-yong-tc-candler-most-handsome-face-2026-6740686"}]}, {"rank": 2, "name": "Ayden Sng", "nativeName": "孙政", "aliases": "Sng Zheng", "r2025": 3, "nationality": "Singapore", "flag": "🇸🇬", "occupation": "Actor & host", "occLine": "Double Helix · ex-Mediacorp", "occDetail": "Singaporean actor, host and musician; Mediacorp star (The Unbreakable Bond, All That Glitters); left Mediacorp in 2026 and now stars in the Chinese drama Double Helix.", "category": "Actor", "age": 33, "born": "November 17, 1993", "note": "The highest-ever TC Candler rank for a Singaporean: #14 (2023) → #9 (2024) → #3 (2025) → #2 (2026).", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ayden_Sng"}, {"label": "AsiaOne", "url": "https://www.asiaone.com/entertainment/ayden-sng-tc-candler-2026-glenn-yong-most-handsome-faces"}]}, {"rank": 3, "name": "Jude Bellingham", "r2025": null, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Footballer", "occLine": "Real Madrid · England", "occDetail": "English attacking midfielder for Real Madrid and the England national team.", "category": "Athlete", "age": 23, "born": "June 29, 2003", "note": "Debut entry — the highest-ranked new face of 2026 and standard-bearer of an eight-strong football wave on this year's list.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jude_Bellingham"}, {"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}]}, {"rank": 4, "name": "Zhang Zhehan", "nativeName": "张哲瀚", "r2025": 1, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor & singer", "occLine": "Word of Honor", "occDetail": "Chinese actor and singer, star of Word of Honor (2021); blacklisted in mainland China since 2021, he rebuilt his career as a touring singer overseas.", "category": "Actor", "age": 35, "born": "May 11, 1991", "note": "The 2025 champion slipped to #4 — ending his reign but keeping a top-5 spot.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zhang_Zhehan"}, {"label": "CNA 2025", "url": "https://www.channelnewsasia.com/lifestyle/entertainment/tc-candler-most-beautiful-handsome-faces-2025-5743301"}]}, {"rank": 5, "name": "Jacob Elordi", "r2025": 2, "nationality": "Australia", "flag": "🇦🇺", "occupation": "Actor", "occLine": "Euphoria · Saltburn", "occDetail": "Australian actor: Nate Jacobs in Euphoria, The Kissing Booth, Saltburn, Priscilla; Wuthering Heights (2026).", "category": "Actor", "age": 29, "born": "June 26, 1997", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jacob_Elordi"}]}, {"rank": 6, "name": "V", "nativeName": "김태형", "aliases": "Kim Tae-hyung", "r2025": 7, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer", "occLine": "BTS · soloist", "occDetail": "South Korean singer, member of BTS; solo album Layover (2023). Completed his military service in June 2025.", "category": "Musician", "age": 31, "born": "December 30, 1995", "group": "BTS", "groupTag": "BTS", "kpop": true, "note": "The highest-ranked K-pop idol of 2026 — a title he has held for most of the decade (overall winner in 2020).", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/V_(singer)"}, {"label": "Koreaboo", "url": "https://www.koreaboo.com/news/all-the-male-idols-who-made-tc-candlers-100-most-handsome-faces-of-2026/"}]}, {"rank": 7, "name": "Henry Cavill", "r2025": 4, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "Superman · The Witcher", "occDetail": "British actor: Superman in the DC films, Geralt in The Witcher.", "category": "Actor", "age": 43, "born": "May 5, 1983", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Henry_Cavill"}]}, {"rank": 8, "name": "Ariyan Akaltun", "r2025": 13, "nationality": "Denmark", "flag": "🇩🇰", "occupation": "Model & creator", "occLine": "TikTok · fashion model", "occDetail": "Danish model and TikTok creator of Kurdish descent (~1.2M followers); BookTok favourite rumoured for a Fourth Wing adaptation.", "category": "Model / Influencer", "age": 24, "born": "August 6, 2002", "ageNote": "Birth date per Famous Birthdays; listed by TC Candler as Denmark/Turkey (Kurdish heritage)", "note": "Denmark's internet-famous import jumped from #13 into the top 10.", "sources": [{"label": "FamousBirthdays", "url": "https://www.famousbirthdays.com/people/ariyan-akaltun.html"}, {"label": "Socialite Life", "url": "https://socialitelife.com/instahottie-meet-ariyan-akaltun/"}]}, {"rank": 9, "name": "Gemini Hùng Huỳnh", "nativeName": "Huỳnh Hoàng Hùng", "aliases": "Gemini", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Singer & dancer", "occLine": "Anh Trai Say Hi", "occDetail": "Vietnamese singer, dancer and model; rose through the Chinese survival show Asia Super Young (2023) and Vietnam's Anh Trai Say Hi (2024).", "category": "Musician", "age": 27, "born": "June 5, 1999", "note": "Debut entry — the highest TC Candler rank ever for a Vietnamese artist, leading an 8-strong Vietnamese wave on the 2026 list.", "sources": [{"label": "Wikipedia (VI)", "url": "https://vi.wikipedia.org/wiki/Gemini_H%C3%B9ng_Hu%E1%BB%B3nh"}, {"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}, {"label": "Tuổi Trẻ", "url": "https://tuoitre.vn/hung-huynh-hieuthuhai-quang-hung-masterd-vao-top-100-guong-mat-dep-trai-nhat-the-gioi-100261223130106655.htm"}]}, {"rank": 10, "name": "Halil İbrahim Ceyhan", "r2025": 6, "nationality": "Turkey", "flag": "🇹🇷", "occupation": "Actor & singer", "occLine": "Emanet (Legacy)", "occDetail": "Turkish actor, model and singer-songwriter; star of the Kanal 7 series Emanet (\"Legacy\"); also Kirli Sepeti and Leyla.", "category": "Actor", "age": 40, "born": "December 13, 1986*", "ageNote": "*Most Turkish media say 1986; some databases say 1982 (age 44)", "sources": [{"label": "Biyografya", "url": "https://www.biyografya.com/tr/biographies/halil-ibrahim-ceyhan-59d839e5"}, {"label": "Medya Tilkisi", "url": "https://www.medyatilkisi.com.tr/halil-ibrahim-ceyhan-ilk-10da-iste-tc-candler-listesindeki-turk-oyuncular"}]}, {"rank": 11, "name": "Jungkook", "nativeName": "전정국", "aliases": "Jeon Jung-kook", "r2025": 14, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer", "occLine": "BTS · soloist", "occDetail": "South Korean singer, member of BTS; solo album Golden (2023). Discharged from military service in June 2025.", "category": "Musician", "age": 29, "born": "September 1, 1997", "group": "BTS", "groupTag": "BTS", "kpop": true, "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jungkook"}]}, {"rank": 12, "name": "Jordi Webber", "r2025": null, "nationality": "New Zealand", "flag": "🇳🇿", "occupation": "Actor & musician", "occLine": "Power Rangers Ninja Steel", "category": "Actor", "age": 32, "born": "May 25, 1994", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occDetail": "New Zealand actor and singer; member of the boyband Titanium; Levi Weston (Gold Ranger) in Power Rangers Ninja Steel."}, {"rank": 13, "name": "Aaron Mercury", "r2025": 17, "nationality": "Mexico", "flag": "🇲🇽", "occupation": "Singer & influencer", "occLine": "20M+ TikTok followers", "category": "Musician", "age": 26, "born": "November 2, 2000", "note": "Mexico's TikTok heartthrob climbed from #17 to #13.", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occDetail": "Mexican TikTok star (20M+ followers) and singer; real name Aarón Hernández González.", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 14, "name": "T.O.P", "nativeName": "최승현", "aliases": "Choi Seung-hyun", "r2025": null, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Rapper & actor", "occLine": "ex-BigBang · Squid Game", "occDetail": "South Korean rapper, former lead rapper of BigBang (2006–2022); actor (Thanos in Squid Game S2); returned to music in 2026 with his first full solo album, Nothing to Hide.", "category": "Musician", "age": 39, "born": "November 4, 1987", "group": "BigBang (former)", "groupTag": "ex-BigBang", "kpop": true, "note": "Debut entry on the list — arriving the same year as his solo comeback.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/T.O.P"}, {"label": "Koreaboo", "url": "https://www.koreaboo.com/news/all-the-male-idols-who-made-tc-candlers-100-most-handsome-faces-of-2026/"}]}, {"rank": 15, "name": "Lucien Laviscount", "r2025": 9, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "Emily in Paris", "category": "Actor", "age": 34, "born": "June 9, 1992", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occDetail": "British actor: Alfie in Emily in Paris; also Snatch and Katy Keene."}, {"rank": 16, "name": "Anson Kong", "nativeName": "江𤒹生", "aliases": "AK", "r2025": 24, "nationality": "Hong Kong", "flag": "🇭🇰", "occupation": "Singer & actor", "occLine": "MIRROR", "occDetail": "Hong Kong singer, actor and dancer, member of boy group MIRROR (King Maker 2018); won Golden Horse Best Supporting Actor in 2026 for We're Nothing at All.", "category": "Musician", "age": 34, "born": "October 16, 1992", "group": "MIRROR", "groupTag": "MIRROR", "note": "+8 — and for the first time he overtook bandmate Keung To (#35) as the top MIRROR member on the list.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Anson_Kong"}, {"label": "Sing Tao", "url": "https://www.singtaousa.com/2026/12/28/entertainment/tc-candler-karina-ak-k-pop-hong-kong/"}]}, {"rank": 17, "name": "Damiano David", "r2025": 23, "nationality": "Italy", "flag": "🇮🇹", "occupation": "Singer", "occLine": "Måneskin (frontman)", "occDetail": "Italian singer, frontman of rock band Måneskin (Eurovision 2021 winners).", "category": "Musician", "age": 27, "born": "January 8, 1999", "group": "Måneskin", "groupTag": "Måneskin", "note": "Sixth straight year on the list: #23 → #17.", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}]}, {"rank": 18, "name": "Carlos Ulberg", "r2025": 27, "nationality": "New Zealand", "flag": "🇳🇿", "occupation": "MMA fighter", "occLine": "UFC light heavyweight champion", "category": "Athlete", "age": 36, "born": "November 17, 1990", "note": "+9 — the UFC's Kiwi champion is one of the year's biggest risers.", "sources": [{"label": "Kinliu", "url": "https://www.kinliu.hk/news/%E6%9C%80%E7%86%B1/2026%E5%85%A8%E7%90%83%E7%99%BE%E5%A4%A7%E5%9E%8B%E7%94%B7%E6%A6%9C%E5%87%B1%E7%88%90-%E5%B7%B2%E6%95%85%E7%94%B7%E6%98%9F%E4%BA%8E%E6%9C%A6%E6%9C%A7%E5%A5%AA%E5%86%A0-Mirror%E5%85%A9%E5%AD%90%E9%80%A3%E7%BA%8C5%E5%B9%B4%E5%85%A5%E5%9C%8D/569528.html?id=94"}], "occDetail": "New Zealand MMA fighter of Samoan heritage (City Kickboxing, Auckland); reigning UFC light heavyweight champion."}, {"rank": 19, "name": "Keonho", "nativeName": "안건호", "aliases": "Ahn Keon-ho", "r2025": 77, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer", "occLine": "CORTIS (BigHit)", "occDetail": "South Korean singer, maknae of CORTIS — BigHit Music's third boy group after BTS and TXT, debuted August 2025; dubbed 'the second Cha Eun-woo'; former competitive swimmer.", "category": "Musician", "age": 17, "born": "February 14, 2009", "group": "CORTIS", "groupTag": "CORTIS", "kpop": true, "note": "The biggest climb of the year: #77 → #19 (+58). The list's youngest face.", "sources": [{"label": "Wikipedia (CORTIS)", "url": "https://en.wikipedia.org/wiki/Cortis"}, {"label": "Koreaboo", "url": "https://www.koreaboo.com/news/all-the-male-idols-who-made-tc-candlers-100-most-handsome-faces-of-2026/"}]}, {"rank": 20, "name": "Chris Hemsworth", "r2025": 8, "nationality": "Australia", "flag": "🇦🇺", "occupation": "Actor", "occLine": "Thor (MCU)", "category": "Actor", "age": 43, "born": "August 11, 1983", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chris_Hemsworth"}]}, {"rank": 21, "name": "Andrew Kong", "nativeName": "江信熹", "aliases": "Kong Sun-hei", "r2025": 16, "nationality": "Macau (China)", "flag": "🇲🇴", "occupation": "Singer", "occLine": "BOYHOOD (leader) · ex-LOONG 9", "occDetail": "Macau-born singer; leader and main vocalist of Chinese boy group BOYHOOD (Yuehua Entertainment); member of LOONG 9 via Asia Super Young until the group disbanded in August 2026.", "category": "Musician", "age": 24, "born": "February 19, 2002", "group": "BOYHOOD / LOONG 9", "groupTag": "BOYHOOD", "sources": [{"label": "Marie Claire TW", "url": "https://www.marieclaire.com.tw/beauty/star/97947"}, {"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "note": "Fifth straight year charting; now BOYHOOD's standard-bearer."}, {"rank": 22, "name": "Nicholas Galitzine", "r2025": 19, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "Red, White & Royal Blue · The Idea of You", "category": "Actor", "age": 32, "born": "September 29, 1994", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Nicholas_Galitzine"}], "occDetail": "British actor: Red, White & Royal Blue, The Idea of You, Purple Hearts, Mary & George."}, {"rank": 23, "name": "Taylor Zakhar Perez", "r2025": 51, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor", "occLine": "Red, White & Royal Blue · The Kissing Booth 3", "category": "Actor", "age": 35, "born": "December 24, 1991", "note": "+28 — one of the year's biggest climbs.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Taylor_Zakhar_Perez"}], "occDetail": "American actor: The Kissing Booth 3, Red, White & Royal Blue, Minx."}, {"rank": 24, "name": "Hyunjin", "nativeName": "황현진", "aliases": "Hwang Hyun-jin", "r2025": 18, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer & dancer", "occLine": "Stray Kids", "occDetail": "South Korean rapper, dancer and singer of Stray Kids (JYP Entertainment).", "category": "Musician", "age": 26, "born": "March 20, 2000", "group": "Stray Kids", "groupTag": "Stray Kids", "kpop": true, "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hyunjin_(Stray_Kids_singer)"}]}, {"rank": 25, "name": "Maduka Okoye", "r2025": null, "nationality": "Nigeria", "flag": "🇳🇬", "occupation": "Footballer", "occLine": "Goalkeeper · Udinese", "occDetail": "Nigerian goalkeeper (of German birth); Udinese in Serie A; Nigeria national team.", "category": "Athlete", "age": 27, "born": "August 28, 1999", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Maduka_Okoye"}]}, {"rank": 26, "name": "Sam Hartman", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "American footballer", "occLine": "Washington Commanders (NFL)", "category": "Athlete", "age": 27, "born": "July 29, 1999", "sources": [{"label": "Kinliu", "url": "https://www.kinliu.hk/news/%E6%9C%80%E7%86%B1/2026%E5%85%A8%E7%90%83%E7%99%BE%E5%A4%A7%E5%9E%8B%E7%94%B7%E6%A6%9C%E5%87%B1%E7%88%90-%E5%B7%B2%E6%95%85%E7%94%B7%E6%98%9F%E4%BA%8E%E6%9C%A6%E6%9C%A7%E5%A5%AA%E5%86%A0-Mirror%E5%85%A9%E5%AD%90%E9%80%A3%E7%BA%8C5%E5%B9%B4%E5%85%A5%E5%9C%8D/569528.html?id=94"}], "occDetail": "American football quarterback; Wake Forest and Notre Dame star, now with the NFL's Washington Commanders."}, {"rank": 27, "name": "Austin Palao", "r2025": 15, "nationality": "Peru", "flag": "🇵🇪", "occupation": "Singer & TV personality", "occLine": "Reality TV · singer", "category": "Musician", "age": 32, "born": "October 25, 1994", "sources": [{"label": "Infobae (2025 rank)", "url": "https://www.infobae.com/peru/2025/12/31/austin-palao-diego-rodriguez-doig-y-oliver-sonne-se-lucen-entre-los-rostros-mas-bellos-del-mundo-segun-tc-candler/"}], "occDetail": "Peruvian model and reality-TV personality (Esto es Guerra, Combate) turned singer.", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 28, "name": "Ni-Ki", "nativeName": "西村力", "aliases": "Nishimura Riki", "r2025": 10, "nationality": "Japan", "flag": "🇯🇵", "occupation": "Singer & dancer", "occLine": "ENHYPEN", "occDetail": "Japanese singer and dancer, member of ENHYPEN (Belift Lab, formed on I-Land 2020); the group's maknae.", "category": "Musician", "age": 21, "born": "December 9, 2005", "group": "ENHYPEN", "groupTag": "ENHYPEN", "kpop": true, "note": "2025's top-10 breakthrough slid to #28 — the biggest fall inside the top 30.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ni-ki"}]}, {"rank": 29, "name": "Emin Günenç", "r2025": null, "nationality": "Turkey", "flag": "🇹🇷", "occupation": "Actor & model", "occLine": "Haysiyet (Kanal D)", "category": "Model / Influencer", "age": 32, "born": "July 23, 1994", "sources": [{"label": "Medya Tilkisi", "url": "https://www.medyatilkisi.com.tr/halil-ibrahim-ceyhan-ilk-10da-iste-tc-candler-listesindeki-turk-oyuncular"}], "occDetail": "Turkish TV actor and model; Ender Şanlıoğlu in the Kanal D series Haysiyet."}, {"rank": 30, "name": "EVAN", "nativeName": "이희승", "aliases": "Heeseung", "r2025": null, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer", "occLine": "Soloist · ex-ENHYPEN", "occDetail": "South Korean singer-songwriter; debuted in ENHYPEN as Heeseung, left the group in March 2026, renamed EVAN, and debuted solo in June 2026 with Ride or Die.", "category": "Musician", "age": 25, "born": "October 15, 2001", "group": "ex-ENHYPEN (soloist)", "groupTag": "ex-ENHYPEN", "kpop": true, "note": "Debut entry in his first year under a new name — the only member ever to leave ENHYPEN.", "sources": [{"label": "Koreaboo", "url": "https://www.koreaboo.com/news/all-the-male-idols-who-made-tc-candlers-100-most-handsome-faces-of-2026/"}, {"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Evan_(singer)"}]}, {"rank": 31, "name": "Dean Schneider", "r2025": 29, "nationality": "Switzerland", "flag": "🇨🇭", "occupation": "Wildlife conservationist", "occLine": "Hakuna Mipaka sanctuary", "occDetail": "Swiss wildlife conservationist and content creator; founder of the Hakuna Mipaka sanctuary in South Africa.", "category": "Model / Influencer", "age": 34, "born": "October 3, 1992", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}]}, {"rank": 32, "name": "Shotaro", "nativeName": "大崎将太郎", "aliases": "Osaki Shotaro", "r2025": 35, "nationality": "Japan", "flag": "🇯🇵", "occupation": "Singer & dancer", "occLine": "RIIZE (SM)", "occDetail": "Japanese rapper and dancer, member of RIIZE (SM Entertainment, debuted 2023); formerly of NCT (2020–23).", "category": "Musician", "age": 26, "born": "November 25, 2000", "group": "RIIZE", "groupTag": "RIIZE", "kpop": true, "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Shotaro_(rapper)"}]}, {"rank": 33, "name": "Can Yaman", "r2025": 43, "nationality": "Turkey", "flag": "🇹🇷", "occupation": "Actor & model", "occLine": "Daydreamer · lawyer-turned-actor", "category": "Actor", "age": 37, "born": "November 8, 1989", "note": "+10 — Turkey's most-exported TV star keeps climbing.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Can_Yaman"}]}, {"rank": 34, "name": "Michael B. Jordan", "r2025": 25, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor & director", "occLine": "Creed · Black Panther", "category": "Actor", "age": 39, "born": "February 9, 1987", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Michael_B._Jordan"}]}, {"rank": 35, "name": "Keung To", "nativeName": "姜濤", "r2025": 12, "nationality": "Hong Kong", "flag": "🇭🇰", "occupation": "Singer & actor", "occLine": "MIRROR", "occDetail": "Hong Kong singer and actor, member of MIRROR; won King Maker 2018; four-time Ultimate Song Chart 'My Favourite Male Singer'.", "category": "Musician", "age": 27, "born": "April 30, 1999", "group": "MIRROR", "groupTag": "MIRROR", "note": "−23 — after years as the top MIRROR member on the list, he fell behind bandmate Anson Kong (#16) for the first time.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Keung_To"}]}, {"rank": 36, "name": "Franco Treachi", "r2025": null, "nationality": "Spain", "flag": "🇪🇸", "occupation": "Fitness & travel creator", "category": "Model / Influencer", "age": 34, "born": "April 28, 1992", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Creator & model", "occDetail": "Spanish fitness and travel content creator and model.", "ageNote": "Birth date per Famous Birthdays", "note": "New entry; TC Candler lists him as Spain/Italy."}, {"rank": 37, "name": "Paing Takhon", "r2025": 22, "nationality": "Myanmar", "flag": "🇲🇲", "occupation": "Model & actor", "occLine": "Supermodel · 2021 list winner", "occDetail": "Burmese model, actor and singer; runway model since 2014; the 2021 edition's overall winner; arrested in 2021 during anti-coup protests and pardoned in 2022.", "category": "Model / Influencer", "age": 30, "born": "September 17, 1996", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Paing_Takhon"}]}, {"rank": 38, "name": "Jason Momoa", "r2025": 31, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor", "occLine": "Aquaman · Game of Thrones", "category": "Actor", "age": 47, "born": "August 1, 1979", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jason_Momoa"}]}, {"rank": 39, "name": "Regé-Jean Page", "r2025": null, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "Bridgerton", "category": "Actor", "age": 38, "born": "April 27, 1988 (most-cited)", "note": "Debut entry for the Bridgerton breakout.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Reg%C3%A9-Jean_Page"}], "ageNote": "Birth date disputed: Jan 24 vs Apr 27, 1988 — 38 either way"}, {"rank": 40, "name": "Cha Eunwoo", "nativeName": "은우", "aliases": "Lee Dong-min", "r2025": 33, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer & actor", "occLine": "ASTRO", "occDetail": "South Korean singer and actor, member of ASTRO (Fantagio); solo EP Entity (2024); an eight-year list veteran.", "category": "Musician", "age": 29, "born": "March 30, 1997", "group": "ASTRO", "groupTag": "ASTRO", "kpop": true, "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cha_Eun-woo"}]}, {"rank": 41, "name": "Andrew Garfield", "r2025": 76, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor", "occLine": "Spider-Man · Hacksaw Ridge", "category": "Actor", "age": 43, "born": "August 20, 1983", "note": "+35 — one of the year's biggest climbs.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Andrew_Garfield"}]}, {"rank": 42, "name": "Arthur Fils", "r2025": null, "nationality": "France", "flag": "🇫🇷", "occupation": "Tennis player", "occLine": "ATP world No. 6 · France", "category": "Athlete", "age": 22, "born": "June 12, 2004", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Arthur_Fils"}], "occDetail": "French tennis player; world No. 6 and French No. 1; 2026 Cincinnati Masters champion."}, {"rank": 43, "name": "Connor Storrie", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor", "category": "Actor", "age": 26, "born": "February 22, 2000", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Connor_Storrie"}], "occLine": "Heated Rivalry", "occDetail": "American actor: Ilya Rozanov in Heated Rivalry (2025–); hosted SNL in 2026 and earned an Emmy nomination."}, {"rank": 44, "name": "Wang Yibo", "nativeName": "王一博", "r2025": 52, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor & dancer", "occLine": "ex-UNIQ · street dance of China", "occDetail": "Chinese actor, dancer, singer and professional motorcycle racer; former member of UNIQ (2014).", "category": "Actor", "age": 29, "born": "August 5, 1997", "group": "UNIQ (former)", "groupTag": "ex-UNIQ", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Wang_Yibo"}]}, {"rank": 45, "name": "Rome Flynn", "r2025": 86, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor & model", "occLine": "How to Get Away with Murder", "category": "Actor", "age": 35, "born": "November 25, 1991", "note": "+41 — the second-biggest climb of the year.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Rome_Flynn"}]}, {"rank": 46, "name": "Ferran Torres", "r2025": null, "nationality": "Spain", "flag": "🇪🇸", "occupation": "Footballer", "occLine": "PSG · Spain", "category": "Athlete", "age": 26, "born": "February 29, 2000", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ferran_Torres"}], "occDetail": "Spanish forward; joined Paris Saint-Germain from Barcelona in August 2026; ex-Manchester City and Valencia."}, {"rank": 47, "name": "Liang Shiyu", "nativeName": "梁世宇", "r2025": 26, "nationality": "China", "flag": "🇨🇳", "occupation": "Singer", "occLine": "BOYHOOD · ex-LOONG 9", "occDetail": "Chinese singer; BOYHOOD's main dancer and LOONG 9 member; currently on hiatus from the group while training at an action-film school.", "category": "Musician", "age": 26, "born": "September 23, 2000", "group": "BOYHOOD / LOONG 9", "groupTag": "BOYHOOD", "sources": [{"label": "Sing Tao (2025)", "url": "https://www.singtao.ca/7373492/2025-12-28/news-%E3%80%8C%E5%85%A8%E7%90%83%E7%99%BE%E5%A4%A7%E7%BE%8E%E7%94%B7%E3%80%8D2025%E5%90%8D%E5%96%AE%E5%87%BA%E7%88%90+%E5%85%A7%E5%9C%B0%E7%94%B7%E6%98%9F%E5%BC%B5%E5%93%B2%E7%80%9A%E5%8B%87%E5%A5%AA%E5%86%A0%E8%BB%8D+%E5%A7%9C%E6%BF%A4%E3%80%81Anson+Kong%E6%A6%9C%E4%B8%8A%E6%9C%89%E5%90%8D/?variant=zh-hk"}]}, {"rank": 48, "name": "Alvise Rigo", "r2025": null, "nationality": "Italy", "flag": "🇮🇹", "occupation": "Model & actor", "category": "Model / Influencer", "age": 34, "born": "December 12, 1992", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Actor & model", "occDetail": "Italian actor and model (The Room Next Door, Nuovo Olimpo, The Dadchelor).", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 49, "name": "Glenn Yong", "nativeName": "容启航", "r2025": 20, "nationality": "Singapore", "flag": "🇸🇬", "occupation": "Actor & singer", "occLine": "Ah Girls Go Army", "occDetail": "Singaporean actor and singer (Live Your Dreams 2021, Ah Girls Go Army).", "category": "Actor", "age": 30, "born": "October 10, 1996", "note": "Fifth straight year on the list: #62 (2022) → #75 (2023) → #35 (2024) → #20 (2025) → #49 (2026).", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Glenn_Yong"}, {"label": "AsiaOne", "url": "https://www.asiaone.com/entertainment/ayden-sng-tc-candler-2026-glenn-yong-most-handsome-faces"}]}, {"rank": 50, "name": "Glen Powell", "r2025": 11, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor & producer", "occLine": "Top Gun: Maverick · Twisters", "category": "Actor", "age": 38, "born": "October 21, 1988", "note": "−39 — 2025's #11 leading man took the biggest tumble among last year's top names.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Glen_Powell"}]}, {"rank": 51, "name": "Wang Xingyue", "nativeName": "王星越", "r2025": 32, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor", "occLine": "The Double", "occDetail": "Chinese actor, breakout star of The Double (2024).", "category": "Actor", "age": 24, "born": "March 5, 2002", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Wang_Xingyue"}]}, {"rank": 52, "name": "Lautaro Martínez", "r2025": null, "nationality": "Argentina", "flag": "🇦🇷", "occupation": "Footballer", "occLine": "Inter Milan · Argentina", "category": "Athlete", "age": 29, "born": "August 22, 1997", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"}]}, {"rank": 53, "name": "Callum Turner", "r2025": null, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "Masters of the Air", "category": "Actor", "age": 36, "born": "February 15, 1990", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Callum_Turner"}]}, {"rank": 54, "name": "Taeyong", "nativeName": "이태용", "aliases": "Lee Tae-yong", "r2025": 87, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Singer", "occLine": "NCT (leader)", "occDetail": "South Korean rapper, singer and leader of NCT/NCT 127 (SM); also SuperM; solo EPs Shalala (2023) and Tap (2024); completed military service in December 2025.", "category": "Musician", "age": 31, "born": "July 1, 1995", "group": "NCT", "groupTag": "NCT", "kpop": true, "note": "+33 — a big post-military-service climb from #87.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Taeyong"}]}, {"rank": 55, "name": "Marlon Lundgren Garcia", "r2025": 73, "nationality": "Sweden", "flag": "🇸🇪", "occupation": "Streamer & model", "category": "Model / Influencer", "age": 25, "born": "September 7, 2001", "note": "+18 for the Swedish model.", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Twitch/TikTok streamer", "occDetail": "Swedish streamer and model (6M TikTok followers); former Swedish-league basketball player, now US-based; member of the CORE Boys creator collective."}, {"rank": 56, "name": "Leo Woodall", "r2025": null, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "The White Lotus · One Day", "category": "Actor", "age": 30, "born": "September 14, 1996", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Leo_Woodall"}]}, {"rank": 57, "name": "Jack – J97", "nativeName": "Trịnh Trần Phương Tuấn", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Singer", "occLine": "V-pop · 'Hồng Nhan'", "category": "Musician", "age": 29, "born": "April 12, 1997", "sources": [{"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}], "occDetail": "Vietnamese singer-songwriter and rapper; rose to fame in G5R with 'Hồng Nhan' (2019), then solo hits 'Sóng Gió' and 'Thiên Lý Ơi'; MAMA 2019 Best New Asian Artist (Vietnam)."}, {"rank": 58, "name": "Engin Akyürek", "r2025": null, "nationality": "Turkey", "flag": "🇹🇷", "occupation": "Actor", "occLine": "Fatmagül · Until I Lose You", "category": "Actor", "age": 45, "born": "October 12, 1981", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Engin_Aky%C3%BCrek"}]}, {"rank": 59, "name": "Lucas White-Smith", "r2025": null, "nationality": "Australia", "flag": "🇦🇺", "occupation": "Model & creator", "category": "Model / Influencer", "age": 25, "born": "January 4, 2001", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "TikTok creator", "occDetail": "Australian TikTok creator (1.5M followers), known for lip-sync and fitness content.", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 60, "name": "HIEUTHUHAI", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Rapper", "occLine": "Gerdnang · 'Satellite'", "category": "Musician", "age": 27, "born": "September 28, 1999", "sources": [{"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}], "occDetail": "Vietnamese rapper and singer; real name Trần Minh Hiếu; leader of hip-hop crew Gerdnang; broke out on King of Rap, main cast of 2 Days 1 Night Vietnam.", "nativeName": "Trần Minh Hiếu"}, {"rank": 61, "name": "Paul Anthony Kelly", "r2025": null, "nationality": "Canada", "flag": "🇨🇦", "occupation": "Model & actor", "category": "Model / Influencer", "age": 38, "born": "October 1, 1988", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Actor · JFK Jr. role", "occDetail": "Canadian actor and former model; plays John F. Kennedy Jr. in the 2026 series Love Story: JFK Jr. & Carolyn Bessette.", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 62, "name": "Bai Jingting", "nativeName": "白敬亭", "r2025": null, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor", "occLine": "Reset · The First Frost", "occDetail": "Chinese actor (Reset, New Life Begins, The First Frost).", "category": "Actor", "age": 33, "born": "October 15, 1993", "note": "Debut entry for one of C-ent's biggest young stars.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Bai_Jingting"}]}, {"rank": 63, "name": "Michele Morrone", "r2025": 82, "nationality": "Italy", "flag": "🇮🇹", "occupation": "Actor & singer", "occLine": "365 Days", "category": "Actor", "age": 36, "born": "October 3, 1990", "note": "+19 for the 365 Days leading man.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Michele_Morrone"}]}, {"rank": 64, "name": "Lando Norris", "r2025": 66, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "F1 driver", "occLine": "McLaren · 2025 F1 world champion", "category": "Athlete", "age": 27, "born": "November 13, 1999", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lando_Norris"}], "occDetail": "British F1 driver for McLaren; won his first World Drivers' Championship in 2025; finished 4th in 2026."}, {"rank": 65, "name": "Yasser Elnaggar", "r2025": null, "nationality": "Egypt", "flag": "🇪🇬", "occupation": "Model", "category": "Model / Influencer", "age": 36, "born": "c. 1989–90 (unpublished)", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Mister Dubai 2022", "occDetail": "Egyptian model, influencer and event organizer based in Dubai; former footballer and TV presenter.", "ageNote": "Age estimated from press reports (unconfirmed)"}, {"rank": 66, "name": "Jack Grealish", "r2025": null, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Footballer", "occLine": "Everton (loan) · England", "category": "Athlete", "age": 31, "born": "September 10, 1995", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jack_Grealish"}], "occDetail": "English winger; on loan at Everton from Manchester City; England international."}, {"rank": 67, "name": "Zayn Malik", "aliases": "Zayn", "r2025": 21, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Singer", "occLine": "Soloist · ex-One Direction", "occDetail": "British singer; former member of One Direction; solo since 2016.", "category": "Musician", "age": 33, "born": "January 12, 1993", "group": "One Direction (former)", "groupTag": "ex-1D", "note": "−46 — the steepest slide on the 2026 list.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zayn_Malik"}]}, {"rank": 68, "name": "Antoine Griezmann", "r2025": null, "nationality": "France", "flag": "🇫🇷", "occupation": "Footballer", "occLine": "Orlando City · France", "category": "Athlete", "age": 35, "born": "March 21, 1991", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Antoine_Griezmann"}], "occDetail": "French forward; 2018 World Cup winner; joined Orlando City (MLS) in 2026 after Atlético Madrid."}, {"rank": 69, "name": "Quân A.P", "nativeName": "Phạm Anh Quân", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Singer", "occLine": "V-pop · Anh Trai Say Hi", "category": "Musician", "age": 29, "born": "January 24, 1997", "sources": [{"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}], "occDetail": "Vietnamese singer; real name Phạm Anh Quân; known for 'Ai Là Người Thương Em' and Anh Trai Say Hi hits; married singer Lê Khanh in 2026."}, {"rank": 70, "name": "Şükrü Özyıldız", "r2025": 93, "nationality": "Turkey", "flag": "🇹🇷", "occupation": "Actor", "occLine": "Turkish TV & film", "category": "Actor", "age": 38, "born": "February 18, 1988", "note": "+23 — his best-ever placement, in his fourth year on the list.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_%C3%96zy%C4%B1ld%C4%B1z"}], "occDetail": "Turkish actor (Şeref Meselesi, Bodrum Masalı, Zemheri)."}, {"rank": 71, "name": "He Yanzhao", "nativeName": "何衍朝", "r2025": null, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor & model", "category": "Actor", "age": 26, "born": "April 27, 2000", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Sammy's Children's Day", "occDetail": "Chinese actor and singer (Eastone Entertainment); Xinghai Conservatory of Music graduate; 2026 breakout as Xia Liuyi in the hit BL series Sammy's Children's Day."}, {"rank": 72, "name": "Diego Rodriguez Doig", "r2025": 57, "nationality": "Peru", "flag": "🇵🇪", "occupation": "Model & influencer", "category": "Model / Influencer", "age": 33, "born": "August 18, 1993", "sources": [{"label": "Infobae", "url": "https://www.infobae.com/peru/2025/12/31/austin-palao-diego-rodriguez-doig-y-oliver-sonne-se-lucen-entre-los-rostros-mas-bellos-del-mundo-segun-tc-candler/"}], "occLine": "Model · 1.8M Instagram", "occDetail": "Peruvian model and influencer; ex-Esto es Guerra competitor; Calvin Klein and Levi's campaigns; acting in the ViX series Acábame (2026).", "note": "A list regular since 2022: #57 (2025) → #72 (2026)."}, {"rank": 73, "name": "Sơn Tùng M-TP", "nativeName": "Nguyễn Thanh Tùng", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Singer & producer", "occLine": "V-pop's biggest star", "category": "Musician", "age": 32, "born": "July 5, 1994", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/S%C6%A1n_T%C3%B9ng_M-TP"}], "occDetail": "Vietnamese singer-songwriter, producer and actor — the 'Prince of V-pop'; hits 'Lạc Trôi', 'Nơi Này Có Anh', 'Hãy Trao Cho Anh' (ft. Snoop Dogg)."}, {"rank": 74, "name": "Donny Pangilinan", "aliases": "Donato Antonio Laxa Pangilinan", "r2025": null, "nationality": "Philippines", "flag": "🇵🇭", "occupation": "Actor & presenter", "occLine": "He's Into Her · Myx VJ", "occDetail": "Filipino actor, presenter, singer and former Myx VJ (He's Into Her, Can't Buy Me Love).", "category": "Actor", "age": 28, "born": "February 10, 1998", "note": "Debut entry — and the lone Filipino on the 2026 list (HORI7ON's Kyler carried the flag in 2025).", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Donny_Pangilinan"}, {"label": "ABS-CBN", "url": "https://www.abs-cbn.com/entertainment/showbiz/celebrities/2026/12/28/donny-pangilinan-is-lone-filipino-in-tc-candler-s-100-most-handsome-faces-of-2026-1515"}]}, {"rank": 75, "name": "Moritz Hau", "r2025": null, "nationality": "Germany", "flag": "🇩🇪", "occupation": "Model & influencer", "category": "Model / Influencer", "age": 28, "born": "February 3, 1998", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Model · 2.2M Instagram", "occDetail": "German model and influencer, represented by agencies across Europe and Asia.", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 76, "name": "Tate Taylor", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "Sprinter", "category": "Athlete", "age": 19, "born": "September 26, 2007", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "100m/200m — world U20 champion", "occDetail": "American track sprinter; 2026 world U20 champion over 100m and 200m; set a US high-school 100m record of 9.92 in 2025; now at Texas Tech.", "note": "At 19, one of the youngest faces ever on the list."}, {"rank": 77, "name": "14 Casper", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Creator & musician", "occLine": "Bedroom pop · Anh Trai VNCG", "category": "Musician", "age": 27, "born": "February 14, 1999", "sources": [{"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}], "occDetail": "Vietnamese indie singer-songwriter and producer; real name Nguyễn Mạnh Cường; CEO of Danderléon Entertainment; the viral 'Bao tiền một mớ bình yên?' (100M+ views); Anh Trai Vượt Ngàn Chông Gai contestant.", "note": "Debut entry — one of eight Vietnamese faces on the 2026 list.", "nativeName": "Nguyễn Mạnh Cường"}, {"rank": 78, "name": "Gavin Casalegno", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor", "occLine": "The Summer I Turned Pretty", "category": "Actor", "age": 27, "born": "September 2, 1999", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gavin_Casalegno"}], "occDetail": "American actor: Jeremiah Fisher in The Summer I Turned Pretty."}, {"rank": 79, "name": "William Jakrapatr", "r2025": null, "nationality": "Thailand", "flag": "🇹🇭", "occupation": "Singer", "occLine": "LYKN (main vocalist)", "occDetail": "Thai singer; main vocalist of LYKN (Riser Music/GMMTV), formed on the survival show Project Alpha, which he won; also acts (ThamePo).", "category": "Musician", "age": 21, "born": "February 14, 2005", "group": "LYKN", "groupTag": "LYKN", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "nativeName": "Jakrapatr Kaewpunpong"}, {"rank": 80, "name": "Giveon", "aliases": "Giveon Dezmann Evans", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "R&B singer", "occLine": "\"Heartbreak Anniversary\"", "category": "Musician", "age": 31, "born": "February 21, 1995", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Giveon"}]}, {"rank": 81, "name": "Harry Styles", "r2025": 80, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Singer & actor", "occLine": "Soloist · ex-One Direction", "occDetail": "British singer; former One Direction member; solo superstar and sometime actor.", "category": "Musician", "age": 32, "born": "February 1, 1994", "group": "One Direction (former)", "groupTag": "ex-1D", "note": "A sixth consecutive year on the list, drifting from #80 to #81.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Harry_Styles"}]}, {"rank": 82, "name": "Zhang Linghe", "nativeName": "张凌赫", "r2025": null, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor", "occLine": "Love Between Fairy & Devil", "occDetail": "Chinese actor (Love Between Fairy and Devil, Story of Kunning Palace, The Princess Royal).", "category": "Actor", "age": 29, "born": "December 30, 1997", "note": "Debut entry.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zhang_Linghe"}]}, {"rank": 83, "name": "Dunk Natachai", "r2025": null, "nationality": "Thailand", "flag": "🇹🇭", "occupation": "Actor", "occLine": "GMMTV · Hidden Agenda", "category": "Actor", "age": 26, "born": "October 1, 2000", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occDetail": "Thai actor (GMMTV): Star in My Mind, Hidden Agenda; famed as half of the 'JoongDunk' pairing; founder of bakery brand NAVORI."}, {"rank": 84, "name": "Charles Leclerc", "r2025": 39, "nationality": "Monaco", "flag": "🇲🇨", "occupation": "F1 driver", "occLine": "Ferrari", "category": "Athlete", "age": 29, "born": "October 16, 1997", "note": "−45 — the second-steepest fall of the year.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Charles_Leclerc"}]}, {"rank": 85, "name": "Broderick Hunter", "r2025": 65, "nationality": "United States", "flag": "🇺🇸", "occupation": "Model & actor", "occLine": "Model · actor", "category": "Actor", "age": 35, "born": "January 3, 1991", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Broderick_Hunter"}]}, {"rank": 86, "name": "Dominik Szoboszlai", "r2025": null, "nationality": "Hungary", "flag": "🇭🇺", "occupation": "Footballer", "occLine": "Liverpool · Hungary", "category": "Athlete", "age": 26, "born": "October 25, 2000", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dominik_Szoboszlai"}]}, {"rank": 87, "name": "Roman Reigns", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "Wrestler", "occLine": "WWE · World Heavyweight Champion", "category": "Athlete", "age": 41, "born": "May 25, 1985", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Roman_Reigns"}], "occDetail": "American professional wrestler (real name Joe Anoa'i); WWE's reigning World Heavyweight Champion; leader of The Bloodline."}, {"rank": 88, "name": "Quang Hùng MasterD", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Singer", "occLine": "Anh Trai Say Hi", "category": "Musician", "age": 29, "born": "October 7, 1997", "sources": [{"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}], "occDetail": "Vietnamese singer-songwriter and producer; real name Lê Quang Hùng; viral 30-song V-pop mashup, The Debut (2018), and 'Dễ Đến Dễ Đi' — also a hit in Thailand.", "nativeName": "Lê Quang Hùng"}, {"rank": 89, "name": "Matt Rife", "r2025": 69, "nationality": "United States", "flag": "🇺🇸", "occupation": "Comedian & actor", "occLine": "Stand-up · Netflix", "category": "Actor", "age": 31, "born": "September 10, 1995", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Matt_Rife"}]}, {"rank": 90, "name": "Shohei Ohtani", "nativeName": "大谷翔平", "r2025": 62, "nationality": "Japan", "flag": "🇯🇵", "occupation": "Baseball player", "occLine": "LA Dodgers (MLB)", "category": "Athlete", "age": 32, "born": "July 5, 1994", "note": "Baseball's two-way phenomenon slipped from #62 to #90.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Shohei_Ohtani"}]}, {"rank": 91, "name": "Tyriq Withers", "r2025": null, "nationality": "United States", "flag": "🇺🇸", "occupation": "Actor", "category": "Actor", "age": 28, "born": "July 15, 1998", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "I Know What You Did Last Summer", "occDetail": "American actor: Teddy Spencer in I Know What You Did Last Summer (2025); also The Game and Tell Me Lies."}, {"rank": 92, "name": "David Beckham", "r2025": 84, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Former footballer", "occLine": "Inter Miami president", "occDetail": "English former footballer (Manchester United, Real Madrid); president & co-owner of Inter Miami CF.", "category": "Athlete", "age": 51, "born": "May 2, 1975", "note": "At 51, the oldest face on the 2026 list — still charting, though down from #84.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/David_Beckham"}]}, {"rank": 93, "name": "Hong", "r2025": null, "nationality": "Thailand", "flag": "🇹🇭", "occupation": "Singer", "occLine": "LYKN (main rapper)", "occDetail": "Thai rapper and singer; main rapper of LYKN (Riser Music/GMMTV); Chulalongkorn University student.", "category": "Musician", "age": 23, "born": "October 16, 2003", "group": "LYKN", "groupTag": "LYKN", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "nativeName": "Pichetpong Chiradatesakunvong"}, {"rank": 94, "name": "Al Shami", "r2025": null, "nationality": "Syria", "flag": "🇸🇾", "occupation": "Singer", "occLine": "'Ya Leil W Yal Ein' · 5M+ YouTube", "category": "Musician", "age": 24, "born": "June 1, 2002", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Al_Shami_(singer)"}], "occDetail": "Syrian singer based in Turkey; real name Abdul Rahman Fawaz; viral hits 'Ya Leil W Yal Ein', 'Sabran', 'Dwali'."}, {"rank": 95, "name": "Ding Yuxi", "nativeName": "丁禹兮", "aliases": "Ryan Ding", "r2025": null, "nationality": "China", "flag": "🇨🇳", "occupation": "Actor", "occLine": "Love Game in Eastern Fantasy", "occDetail": "Chinese actor (The Romance of Tiger and Rose, Love Game in Eastern Fantasy).", "category": "Actor", "age": 31, "born": "July 20, 1995", "note": "Debut entry.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ding_Yuxi"}]}, {"rank": 96, "name": "José Condessa", "r2025": null, "nationality": "Portugal", "flag": "🇵🇹", "occupation": "Actor", "occLine": "Turn of the Tide (Netflix)", "category": "Actor", "age": 29, "born": "June 6, 1997", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Condessa"}], "occDetail": "Portuguese actor from Lisbon; star of Netflix's Turn of the Tide."}, {"rank": 97, "name": "Wonwoo", "nativeName": "전원우", "aliases": "Jeon Won-woo", "r2025": null, "nationality": "South Korea", "flag": "🇰🇷", "occupation": "Rapper & singer", "occLine": "SEVENTEEN", "occDetail": "South Korean rapper and singer, SEVENTEEN's hip-hop team (Pledis); currently completing his military service as a social-service worker.", "category": "Musician", "age": 30, "born": "July 17, 1996", "group": "SEVENTEEN", "groupTag": "SEVENTEEN", "kpop": true, "note": "Debut entry — joining the list while serving his mandatory military duty.", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Wonwoo"}, {"label": "Koreaboo", "url": "https://www.koreaboo.com/news/all-the-male-idols-who-made-tc-candlers-100-most-handsome-faces-of-2026/"}]}, {"rank": 98, "name": "Giorgio Ramondetta", "r2025": null, "nationality": "Italy", "flag": "🇮🇹", "occupation": "Creator & model", "category": "Model / Influencer", "age": 26, "born": "April 21, 2000", "sources": [{"label": "NOWnews 2026 list", "url": "https://www.nownews.com/news/6904127"}], "occLine": "Model & founder", "occDetail": "Italian model, content creator and entrepreneur; founder of Serasan Beauty.", "ageNote": "Birth date per Famous Birthdays"}, {"rank": 99, "name": "Cody Nam Võ", "r2025": null, "nationality": "Vietnam", "flag": "🇻🇳", "occupation": "Singer", "occLine": "ex-Uni5 · Anh Trai Say Hi S2", "occDetail": "Vietnamese-Australian singer, rapper and dancer-songwriter; real name Võ Đình Nam; former member of Uni5 (2016–2024), solo since 2022; Anh Trai Say Hi season 2 contestant.", "category": "Musician", "age": 30, "born": "December 13, 1996", "group": "Uni5", "groupTag": "Uni5", "sources": [{"label": "VTC News", "url": "https://vtcnews.vn/8-my-nam-nguoi-viet-vao-danh-sach-100-guong-mat-dep-trai-nhat-the-gioi-2026-ar1060253.html"}], "nativeName": "Võ Đình Nam"}, {"rank": 100, "name": "Robert Pattinson", "r2025": 91, "nationality": "United Kingdom", "flag": "🇬🇧", "occupation": "Actor", "occLine": "The Batman · Twilight", "category": "Actor", "age": 40, "born": "May 13, 1986", "note": "Holds the list's anchor spot: #91 (2025) → #100 (2026).", "sources": [{"label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Robert_Pattinson"}]}], "fellOff": [{"rank2025": 28, "name": "Zi Yu", "who": "actor · Revenged Love · China", "flag": "🇨🇳"}, {"rank2025": 30, "name": "Kyler Chua", "who": "singer · HORI7ON", "flag": "🇵🇭"}, {"rank2025": 34, "name": "Jonathan Bailey", "who": "actor · Wicked", "flag": "🇬🇧"}, {"rank2025": 36, "name": "Rodrigo Guirao", "who": "actor & model · Argentina", "flag": "🇦🇷"}, {"rank2025": 37, "name": "Tian Xuning", "who": "actor · Revenged Love · China", "flag": "🇨🇳"}, {"rank2025": 38, "name": "Michael Evans Behling", "who": "actor · All American", "flag": "🇺🇸"}, {"rank2025": 40, "name": "Keng Harit", "who": "model & actor · Domundi · Thailand", "flag": "🇹🇭"}, {"rank2025": 41, "name": "Timothée Chalamet", "who": "actor · 2023 winner", "flag": "🇺🇸"}, {"rank2025": 42, "name": "Xiao Zhan", "who": "actor & singer · China", "flag": "🇨🇳"}, {"rank2025": 44, "name": "Wonbin", "who": "singer · RIIZE", "flag": "🇰🇷"}, {"rank2025": 45, "name": "Oliver Sonne", "who": "footballer · Burnley · Peru", "flag": "🇵🇪"}, {"rank2025": 46, "name": "Jake", "who": "singer · ENHYPEN", "flag": "🇰🇷"}, {"rank2025": 47, "name": "Felix Kjellberg", "who": "creator · PewDiePie", "flag": "🇸🇪"}, {"rank2025": 48, "name": "Idris Elba", "who": "actor · United Kingdom", "flag": "🇬🇧"}, {"rank2025": 49, "name": "Vinnie Hacker", "who": "influencer · United States", "flag": "🇺🇸"}, {"rank2025": 50, "name": "Henry Lau", "who": "singer · Super Junior-M · Canada", "flag": "🇨🇦"}, {"rank2025": 53, "name": "Alfredo Hernandez De La Cruz", "who": "fashion model · Spain", "flag": "🇪🇸"}, {"rank2025": 54, "name": "Pedro Pascal", "who": "actor · The Last of Us", "flag": "🇺🇸"}, {"rank2025": 55, "name": "Mingyu", "who": "singer · SEVENTEEN", "flag": "🇰🇷"}, {"rank2025": 56, "name": "Zhang Hao", "who": "singer · ex-ZEROBASEONE · China", "flag": "🇨🇳"}, {"rank2025": 58, "name": "Joong Archen", "who": "actor · GMMTV · Thailand", "flag": "🇹🇭"}, {"rank2025": 59, "name": "Sam Heughan", "who": "actor · Outlander", "flag": "🇬🇧"}, {"rank2025": 60, "name": "Jimin", "who": "singer · BTS", "flag": "🇰🇷"}, {"rank2025": 61, "name": "David Corenswet", "who": "actor · Superman", "flag": "🇺🇸"}, {"rank2025": 63, "name": "Barış Murat Yağcı", "who": "model & actor · Best Model of Turkey", "flag": "🇹🇷"}, {"rank2025": 64, "name": "Wang Muqing", "who": "singer · ex-BOYHOOD · China", "flag": "🇨🇳"}, {"rank2025": 67, "name": "Jaxon Human", "who": "Love Island Australia · model", "flag": "🇦🇺"}, {"rank2025": 68, "name": "Bang Chan", "who": "singer · Stray Kids", "flag": "🇰🇷"}, {"rank2025": 70, "name": "Beomgyu", "who": "singer · TXT", "flag": "🇰🇷"}, {"rank2025": 71, "name": "Matteo Berrettini", "who": "tennis player · Italy", "flag": "🇮🇹"}, {"rank2025": 72, "name": "Yusei Yagi", "who": "singer · FANTASTICS (EXILE TRIBE)", "flag": "🇯🇵"}, {"rank2025": 74, "name": "Lamont Marcell Jacobs", "who": "sprinter · Italy", "flag": "🇮🇹"}, {"rank2025": 75, "name": "Juyeon", "who": "singer · THE BOYZ", "flag": "🇰🇷"}, {"rank2025": 78, "name": "Chris Evans", "who": "actor · Captain America", "flag": "🇺🇸"}, {"rank2025": 79, "name": "Pond Naravit", "who": "actor · GMMTV · Thailand", "flag": "🇹🇭"}, {"rank2025": 81, "name": "Hou Minghao", "who": "actor & singer · China", "flag": "🇨🇳"}, {"rank2025": 83, "name": "Felix", "who": "singer · Stray Kids", "flag": "🇰🇷"}, {"rank2025": 85, "name": "Lucas Wong", "who": "rapper · ex-NCT/WayV · Hong Kong", "flag": "🇭🇰"}, {"rank2025": 88, "name": "Dylan Wang", "who": "actor · Meteor Garden · China", "flag": "🇨🇳"}, {"rank2025": 89, "name": "sombr", "who": "singer-songwriter · United States", "flag": "🇺🇸"}, {"rank2025": 90, "name": "Gabriel Prince", "who": "creator & singer · Indonesia", "flag": "🇮🇩"}, {"rank2025": 92, "name": "San", "who": "singer · ATEEZ", "flag": "🇰🇷"}, {"rank2025": 94, "name": "Alex Sampson", "who": "singer · AGT · Canada", "flag": "🇨🇦"}, {"rank2025": 95, "name": "Win Metawin", "who": "actor · 2gether · Thailand", "flag": "🇹🇭"}, {"rank2025": 96, "name": "Shomari Francis", "who": "fitness model · United States", "flag": "🇺🇸"}, {"rank2025": 97, "name": "Shawn Mendes", "who": "singer · Canada", "flag": "🇨🇦"}, {"rank2025": 98, "name": "Varun Dhawan", "who": "actor · India", "flag": "🇮🇳"}, {"rank2025": 99, "name": "Song Weilong", "who": "actor & model · China", "flag": "🇨🇳"}, {"rank2025": 100, "name": "Tom Holland", "who": "actor · Spider-Man", "flag": "🇬🇧"}], "about": {"intro": "Every December, film review site TC Candler and \"The Independent Critics\" publish their annual countdown of the 100 Most Handsome Faces — a globe-spanning, fan-fuelled ranking that mixes Hollywood stars, K-pop idols, C-drama actors, footballers and internet-famous models. The 2026 edition was revealed on 27–28 December 2026, and for the first time in the list's history the crown went posthumously: to Chinese actor Yu Menglong, who died in September 2025.", "headline": "The late Yu Menglong (\"Alan Yu\") rose from #5 to become the first posthumous #1, Singapore's Ayden Sng reached an all-time-best #2, and Real Madrid's Jude Bellingham debuted at #3 — while 2025 champion Zhang Zhehan settled at #4. Elsewhere: the biggest climb was CORTIS's Keonho (#77 → #19), the steepest fall Zayn Malik's (#21 → #67), and 2026 saw 49 brand-new faces — including an unprecedented 8 Vietnamese entrants and 8 footballers.", "sources": ["NOWnews — complete 2026 table (primary)", "TC Candler YouTube — official countdowns 2026 & 2025", "Medcom.id — complete 2025 list transcription", "Koreaboo — K-pop entries, both years", "VTC News / Tuổi Trẻ — Vietnamese entries", "Medya Tilkisi — Turkish entries", "Sing Tao / Kinliu / HK01 — Hong Kong entries", "CNA / AsiaOne / The Straits Times — Singapore entries", "Infobae / Philstar / ABS-CBN — Peruvian & Philippine entries", "ELLE Taiwan / Marie Claire Taiwan", "Wikipedia & official bios — birth dates"], "caveats": ["Ranks are transcribed from the official countdown videos via two complete press tables (NOWnews and Medcom.id for 2026; Medcom.id for 2025) and cross-checked against 20+ independent reports in multiple languages — every cross-checkable rank matched.", "Ages are as of 31 December 2026, from public birth records. For a handful of internet-famous entrants (models/creators), exact birth dates rest on a single widely-cited source (e.g. Famous Birthdays) — flagged in those entries. Yasser Elnaggar's age is estimated from press reports.", "Yu Menglong died on 11 September 2025, aged 37; his age is shown as 37 (his age at death).", "Halil İbrahim Ceyhan's birth year is disputed: 1986 in most Turkish media (shown) vs 1982 in some databases.", "Ariyan Akaltun is a Denmark-born model of Kurdish descent; TC Candler credits him as Denmark/Turkey.", "Tate Taylor is identified as the American sprinter (b. 2007, world U20 champion) whom TC Candler's community nominated in 2026; one press transcription described him differently.", "Regé-Jean Page's birth date is publicly disputed (Jan 24 vs Apr 27, 1988) — he is 38 either way.", "TC Candler's exact methodology is not public; the list is widely understood to weigh fan nominations and voting on the project's Patreon alongside the editors' own picks.", "This page is an unofficial fan reference — not affiliated with TC Candler or The Independent Critics."]}};
+
+function parenName(e){
+  var p = (e.aliases || e.nativeName || "");
+  p = p.split(",")[0].replace(/\s*\(.*?\)\s*/g, "").trim();
+  var n = e.name.toLowerCase(), pl = p.toLowerCase();
+  if (!p || n.indexOf(pl) !== -1 || pl.indexOf(n) !== -1) return e.name;
+  return e.name + " (" + p + ")";
+}
+function occOf(e){
+  var o = e.occupation || "";
+  if (e.group) o += " — " + e.group;
+  else if (e.occLine) o += " · " + e.occLine;
+  return o;
+}
+function regionOf(nat){
+  if (nat === "South Korea") return "kr";
+  if (nat === "Japan") return "jp";
+  if (nat === "China" || nat === "Hong Kong" || nat === "Macau (China)" || nat === "Taiwan") return "cn";
+  if (["Vietnam","Thailand","Singapore","Philippines","Myanmar","Indonesia","Malaysia","Cambodia","Laos"].indexOf(nat) !== -1) return "sea";
+  return "intl";
+}
+
+var DATA = RAW.entries.map(function(e){
+  var d = {
+    r26: e.rank,
+    r25: (e.r2025 === null || e.r2025 === undefined) ? null : e.r2025,
+    name: parenName(e),
+    short: e.name,
+    nat: (e.flag ? e.flag + " " : "") + e.nationality,
+    occ: occOf(e),
+    age: e.age,
+    born: e.born || "",
+    ageNote: e.ageNote || "",
+    kpop: e.kpop ? 1 : 0,
+    note: e.note || ""
+  };
+  d.region = regionOf(e.nationality);
+  d.mv = (d.r25 === null) ? null : (d.r25 - d.r26);
+  d.isnew = (d.r25 === null);
+  d.top10 = d.r26 <= 10;
+  return d;
+});
+
+/* ===================== STATS ===================== */
+(function(){
+  var ret = DATA.filter(function(d){ return !d.isnew; });
+  var riser = ret.slice().sort(function(a,b){ return b.mv - a.mv; })[0];
+  var faller = ret.slice().sort(function(a,b){ return a.mv - b.mv; })[0];
+  var news = DATA.filter(function(d){ return d.isnew; }).length;
+  var ups = ret.filter(function(d){ return d.mv > 0; }).length;
+  var downs = ret.length - ups;
+  document.getElementById('stats').innerHTML =
+    '<div class="stat"><div class="label">New No. 1</div><div class="value acc">Yu Menglong</div><div class="hint">Chinese actor &amp; singer, 37 · first posthumous champion, up from #5</div></div>' +
+    '<div class="stat"><div class="label">Biggest riser</div><div class="value up">+' + riser.mv + ' <small>' + riser.short + '</small></div><div class="hint">#' + riser.r25 + ' (2025) → #' + riser.r26 + ' (2026)</div></div>' +
+    '<div class="stat"><div class="label">Biggest faller</div><div class="value down">' + faller.mv + ' <small>' + faller.short + '</small></div><div class="hint">#' + faller.r25 + ' (2025) → #' + faller.r26 + ' (2026)</div></div>' +
+    '<div class="stat"><div class="label">Returning faces</div><div class="value">' + ret.length + ' <small>of 100</small></div><div class="hint">' + ups + ' moved up · ' + downs + ' moved down</div></div>' +
+    '<div class="stat"><div class="label">New entries</div><div class="value" style="color:var(--new)">' + news + '</div><div class="hint">Debuting in 2026, incl. #3 Bellingham &amp; #9 Gemini</div></div>';
+})();
+
+/* ===================== PODIUM ===================== */
+(function(){
+  var top10 = DATA.filter(function(d){ return d.top10; }).sort(function(a,b){ return a.r26 - b.r26; });
+  var html = '';
+  top10.forEach(function(d){
+    var mvHtml = d.isnew ? '<span class="chip mv-new">NEW</span>'
+      : (d.mv > 0 ? '<span class="chip mv-up">▲ +' + d.mv + '</span>'
+      : '<span class="chip mv-down">▼ ' + d.mv + '</span>');
+    html += '<div class="p-card' + (d.r26 === 1 ? ' first' : '') + '" data-name="' + d.short.replace(/"/g,'') + '">' +
+      (d.r26 === 1 ? '<div class="crown">2026 WINNER</div>' : '') +
+      '<div class="rank num">' + d.r26 + '</div>' +
+      '<div class="name">' + d.name + '</div>' +
+      '<span class="nat">' + d.nat + '</span>' +
+      '<div class="occ">' + d.occ + '</div>' +
+      '<div class="facts">' +
+        '<span class="chip age num">Age ' + (d.age === null ? '—' : d.age) + '</span>' +
+        (d.isnew ? '' : '<span class="chip r25 num">2025: #' + d.r25 + '</span>') +
+        mvHtml +
+      '</div>' +
+      (d.note ? '<div class="note">' + d.note + '</div>' : '') +
+    '</div>';
+  });
+  document.getElementById('podium').innerHTML = html;
+  document.querySelectorAll('.p-card').forEach(function(c){
+    c.addEventListener('click', function(){
+      var q = document.getElementById('q');
+      q.value = c.getAttribute('data-name').split(' (')[0];
+      q.dispatchEvent(new Event('input'));
+      document.getElementById('table').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+
+/* ===================== TABLE ===================== */
+var state = {sort:'r26', dir:1, chip:'all', region:'all', q:''};
+var CHIPS = [
+  {id:'all',   label:'All'},
+  {id:'top10', label:'Top 10'},
+  {id:'kpop',  label:'K-pop idols'},
+  {id:'new',   label:'New entries'},
+  {id:'up',    label:'Moved up'},
+  {id:'down',  label:'Moved down'}
+];
+(function(){
+  var html = '';
+  CHIPS.forEach(function(c){
+    html += '<button class="chipbtn' + (c.id === 'all' ? ' active' : '') + '" data-id="' + c.id + '">' + c.label + '</button>';
+  });
+  document.getElementById('chips').innerHTML = html;
+  document.querySelectorAll('.chipbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chipbtn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      state.chip = b.getAttribute('data-id');
+      renderTable();
+    });
+  });
+  document.getElementById('q').addEventListener('input', function(){ state.q = this.value.trim().toLowerCase(); renderTable(); });
+  document.getElementById('region').addEventListener('change', function(){ state.region = this.value; renderTable(); });
+  document.querySelectorAll('#tbl th').forEach(function(th){
+    th.addEventListener('click', function(){
+      var k = th.getAttribute('data-k');
+      if (state.sort === k) { state.dir *= -1; } else { state.sort = k; state.dir = 1; }
+      document.querySelectorAll('#tbl th .arr').forEach(function(a){ a.textContent=''; });
+      th.querySelector('.arr').textContent = state.dir === 1 ? '▲' : '▼';
+      renderTable();
+    });
+  });
+})();
+
+function filtered(){
+  return DATA.filter(function(d){
+    if (state.chip === 'top10' && !d.top10) return false;
+    if (state.chip === 'kpop' && !d.kpop) return false;
+    if (state.chip === 'new' && !d.isnew) return false;
+    if (state.chip === 'up' && (d.isnew || d.mv <= 0)) return false;
+    if (state.chip === 'down' && (d.isnew || d.mv >= 0)) return false;
+    if (state.region !== 'all' && d.region !== state.region) return false;
+    if (state.q){
+      var hay = (d.name + ' ' + d.short + ' ' + d.nat + ' ' + d.occ + ' ' + (d.note||'')).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  });
+}
+function renderTable(){
+  var rows = filtered();
+  var k = state.sort, dir = state.dir;
+  rows.sort(function(a,b){
+    var av = a[k], bv = b[k];
+    if (av === null) return 1; if (bv === null) return -1;
+    if (typeof av === 'string') { return av.localeCompare(bv) * dir; }
+    return (av - bv) * dir;
+  });
+  var html = '';
+  rows.forEach(function(d){
+    var hl = (state.q && d.name.toLowerCase().indexOf(state.q) === 0) ? ' class="hl"' : '';
+    var mv = d.isnew ? '<span class="mv new">NEW</span>'
+      : (d.mv > 0 ? '<span class="mv up">▲ +' + d.mv + '</span>'
+      : '<span class="mv down">▼ ' + d.mv + '</span>');
+    var ageTitle = (d.born ? 'Born ' + d.born : '') + (d.ageNote ? (d.born ? ' · ' : '') + d.ageNote : '');
+    html += '<tr' + hl + '>' +
+      '<td class="r26 num">' + d.r26 + '</td>' +
+      '<td><span class="nm">' + d.name + '</span>' + (d.kpop ? '<span class="tagpill kp">K-POP</span>' : '') + (d.note ? '<span class="nt note-cell">' + d.note + '</span>' : '') + '</td>' +
+      '<td>' + d.nat + '</td>' +
+      '<td>' + d.occ + '</td>' +
+      '<td class="num"' + (ageTitle ? ' title="' + ageTitle.replace(/"/g,'&quot;') + '"' : '') + '>' + (d.age === null ? '—' : d.age) + '</td>' +
+      '<td class="r25c num">' + (d.r25 === null ? '—' : d.r25) + '</td>' +
+      '<td>' + mv + '</td>' +
+    '</tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  document.getElementById('count').textContent = 'Showing ' + rows.length + ' of ' + DATA.length + ' entries in the complete 100-place list';
+}
+renderTable();
+
+/* ===================== SLOPE CHART (SVG) ===================== */
+(function(){
+  var W = 940, H = 1080, top = 46, bottom = 46, XL = 150, XR = 790;
+  function y(r){ return top + (r - 1) * (H - top - bottom) / 99; }
+  var grid = [1,10,20,30,40,50,60,70,80,90,100];
+  var s = '<svg id="slopeSvg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Slope chart of 2025 to 2026 ranks">';
+  s += '<text x="' + XL + '" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">2025 RANK</text>';
+  s += '<text x="' + XR + '" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">2026 RANK</text>';
+  grid.forEach(function(r){
+    s += '<line x1="' + (XL-14) + '" y1="' + y(r) + '" x2="' + (XR+14) + '" y2="' + y(r) + '" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2,4"/>';
+    s += '<text x="' + (XL-20) + '" y="' + (y(r)+4) + '" text-anchor="end" font-size="11.5" fill="#94A3B8" class="num">' + r + '</text>';
+    s += '<text x="' + (XR+20) + '" y="' + (y(r)+4) + '" font-size="11.5" fill="#94A3B8" class="num">' + r + '</text>';
+  });
+  s += '<line x1="' + XL + '" y1="' + y(1) + '" x2="' + XL + '" y2="' + y(100) + '" stroke="#CBD5E1" stroke-width="1.5"/>';
+  s += '<line x1="' + XR + '" y1="' + y(1) + '" x2="' + XR + '" y2="' + y(100) + '" stroke="#CBD5E1" stroke-width="1.5"/>';
+  var tip = document.getElementById('slopeTip');
+  var ret = DATA.filter(function(d){ return !d.isnew; });
+  var newcomers = DATA.filter(function(d){ return d.isnew; });
+  ret.forEach(function(d){
+    var col = d.mv > 0 ? '#0077BB' : '#CC3311';
+    var path = 'M' + XL + ' ' + y(d.r25) + ' L' + XR + ' ' + y(d.r26);
+    s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="' + (d.r26 <= 10 || d.r25 <= 10 ? 2.2 : 1.4) + '" opacity="0.55" data-i="' + d.r26 + '" class="sl-line"/>';
+  });
+  newcomers.forEach(function(d){
+    s += '<circle cx="' + XR + '" cy="' + y(d.r26) + '" r="5" fill="#009988" opacity="0.85" class="sl-new" data-i="' + d.r26 + '"/>';
+  });
+  s += '</svg>';
+  document.getElementById('slopeBox').innerHTML = s;
+
+  var svg = document.getElementById('slopeSvg');
+  var box = document.getElementById('slopeBox');
+  ret.forEach(function(d){
+    var path = 'M' + XL + ' ' + y(d.r25) + ' L' + XR + ' ' + y(d.r26);
+    var hit = document.createElementNS('http://www.w3.org/2000/svg','path');
+    hit.setAttribute('d', path);
+    hit.setAttribute('fill','none');
+    hit.setAttribute('stroke','transparent');
+    hit.setAttribute('stroke-width','11');
+    hit.style.cursor = 'pointer';
+    hit.addEventListener('mousemove', function(e){
+      var real = svg.querySelector('.sl-line[data-i="' + d.r26 + '"]');
+      if (real){ real.setAttribute('opacity','1'); real.setAttribute('stroke-width','3'); }
+      showTip(e, d);
+    });
+    hit.addEventListener('mouseleave', function(){
+      var real = svg.querySelector('.sl-line[data-i="' + d.r26 + '"]');
+      if (real){ real.setAttribute('opacity','0.55'); real.setAttribute('stroke-width', d.r26 <= 10 || d.r25 <= 10 ? '2.2' : '1.4'); }
+      tip.style.display = 'none';
+    });
+    svg.appendChild(hit);
+  });
+  newcomers.forEach(function(d){
+    var hit = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    hit.setAttribute('cx', XR); hit.setAttribute('cy', y(d.r26)); hit.setAttribute('r','9');
+    hit.setAttribute('fill','transparent'); hit.style.cursor='pointer';
+    hit.addEventListener('mousemove', function(e){ showTip(e, d); });
+    hit.addEventListener('mouseleave', function(){ tip.style.display='none'; });
+    svg.appendChild(hit);
+  });
+  function showTip(e, d){
+    var rec = box.getBoundingClientRect();
+    tip.innerHTML = '<b>' + d.short + '</b><br>' + d.nat + ' · ' + d.occ + '<br>' +
+      (d.isnew ? 'NEW in 2026 at #' + d.r26
+               : '2025: #' + d.r25 + ' → 2026: #' + d.r26 + ' (' + (d.mv > 0 ? '+' + d.mv : d.mv) + ')');
+    tip.style.display = 'block';
+    var x = e.clientX - rec.left + 14, yy = e.clientY - rec.top - 10;
+    if (x + 230 > rec.width) x = e.clientX - rec.left - 240;
+    tip.style.left = x + 'px'; tip.style.top = yy + 'px';
+  }
+})();
+
+/* ===================== DIVERGING BARS ===================== */
+(function(){
+  var ret = DATA.filter(function(d){ return !d.isnew; }).sort(function(a,b){ return b.mv - a.mv; });
+  var maxAbs = Math.max.apply(null, ret.map(function(d){ return Math.abs(d.mv); }));
+  var html = '';
+  ret.forEach(function(d){
+    var pct = Math.abs(d.mv) / maxAbs * 50;
+    html += '<div class="bar-row">' +
+      '<div class="bl" title="' + d.name.replace(/"/g,'') + '">' + d.short + '</div>' +
+      '<div class="bar-track"><div class="bar-fill ' + (d.mv > 0 ? 'up' : 'down') + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="bv num ' + (d.mv > 0 ? 'up' : 'down') + '">' + (d.mv > 0 ? '+' + d.mv : d.mv) + '</div>' +
+    '</div>';
+  });
+  document.getElementById('bars').innerHTML = html;
+  var news = DATA.filter(function(d){ return d.isnew; }).sort(function(a,b){ return a.r26 - b.r26; });
+  var pills = '<span style="background:none;border:none;color:var(--muted);font-weight:700;padding-left:0">NEW ENTRIES:</span>';
+  news.forEach(function(d){
+    pills += '<span>#' + d.r26 + ' ' + d.short + '</span>';
+  });
+  document.getElementById('newpills').innerHTML = pills;
+})();
+
+/* ===================== INSIGHTS ===================== */
+(function(){
+  var INS = [
+    {t:"A posthumous No. 1", d:"<b>Yu Menglong (“Alan Yu”)</b>, the Chinese actor-singer of <i>Eternal Love</i> and <i>Go Princess Go</i>, died on 11 Sept 2025 aged 37 — and still rose from #5 to become <b>the first posthumous champion</b> in the list’s history. He had entered the 2025 list posthumously with a memorial tribute; three months later he took the crown itself."},
+    {t:"Singapore’s climb to No. 2", d:"<b>Ayden Sng</b> has gone <b>#14 → #9 → #3 → #2</b> in four consecutive years — the best result ever for a Singaporean. He left Mediacorp in 2026 after seven years and now stars in the Chinese drama <i>Double Helix</i>. Compatriot <b>Glenn Yong</b>, in his fifth straight year, slid from #20 to #49."},
+    {t:"The dethroned champion", d:"2025 winner <b>Zhang Zhehan</b> — blacklisted in mainland China since 2021 and rebuilding his career as a touring singer overseas — slipped to #4, keeping a top-5 seat but ending his one-year reign. 2025’s #2 <b>Jacob Elordi</b> fell to #5 and #4 <b>Henry Cavill</b> to #7."},
+    {t:"Football’s takeover", d:"Eight footballers made the list, led by <b>Jude Bellingham’s debut at #3</b> — the highest-ranked new face — alongside Lautaro Martínez (#52), Ferran Torres (#46), Griezmann (#68), Grealish (#66), Szoboszlai (#86), Okoye (#25) and 51-year-old <b>David Beckham at #92</b>. With UFC champion Ulberg (#18), F1’s Norris (#64) &amp; Leclerc (#84), Ohtani (#90), WWE’s Roman Reigns (#87) and 19-year-old sprinter Tate Taylor (#76), athletes now make up a fifth of the list."},
+    {t:"The +58 leap", d:"<b>Keonho</b>, the 17-year-old maknae of <b>CORTIS</b> — BigHit Music’s third boy group after BTS and TXT — posted the year’s biggest jump, <b>#77 → #19</b>. Dubbed “the second Cha Eun-woo” by Taiwanese media, the former competitive swimmer is also the youngest face on the 2026 list."},
+    {t:"K-pop’s eleven", d:"<b>V (#6)</b> leads K-pop for another year, followed by Jungkook (#11), debutant T.O.P (#14 — back with his first full solo album), Hyunjin (#24), Ni-Ki (#28), <b>EVAN (#30)</b> — formerly ENHYPEN’s Heeseung, who left the group in March 2026 and re-debuted solo — Shotaro (#32), Cha Eunwoo (#40, an 8th straight year), Keonho (#19), Taeyong (#54, +33 after his military discharge) and Wonwoo (#97, debuting while serving). Jimin, Jin, Felix and Bang Chan all missed the cut."},
+    {t:"Vietnam’s record wave", d:"A record <b>eight Vietnamese faces</b> — six of them debuts — make the 2026 list, most riding the <i>Anh Trai “Say Hi”</i> phenomenon: <b>Gemini Hùng Huỳnh at #9</b> is the highest-ranked Vietnamese artist ever, followed by Jack–J97 (#57), HIEUTHUHAI (#60), Quân A.P (#69), Sơn Tùng M-TP (#73), 14 Casper (#77), Quang Hùng MasterD (#88) and Cody Nam Võ (#99)."},
+    {t:"A 49% reset", d:"Only <b>51 of 2025’s 100 faces survived</b> into 2026. The 49 dropouts include 2023 winner <b>Timothée Chalamet</b>, Jimin, Pedro Pascal, Xiao Zhan and Idris Elba. Steepest slides: <b>Zayn Malik −46</b>, Charles Leclerc −45, Glen Powell −39. And in Hong Kong, <b>Anson Kong (#16) finally overtook bandmate Keung To (#35)</b> as the top MIRROR member on the list."}
+  ];
+  var html = '';
+  INS.forEach(function(i){
+    html += '<div class="ins"><h3><span class="dot"></span>' + i.t + '</h3><p>' + i.d + '</p></div>';
+  });
+  document.getElementById('insights').innerHTML = html;
+})();
+
+/* ===================== FELL OFF ===================== */
+(function(){
+  var fell = (RAW.fellOff || []).slice().sort(function(a,b){ return a.rank2025 - b.rank2025; });
+  var html = '';
+  fell.forEach(function(f){
+    html += '<span><b>' + f.name + '</b>' + (f.who && f.who !== '—' ? ' · ' + f.who : '') + ' (2025: #' + f.rank2025 + ')</span>';
+  });
+  document.getElementById('absent').innerHTML = html;
+})();
+</script>
+</body>
+</html>
